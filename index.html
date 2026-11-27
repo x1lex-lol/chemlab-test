@@ -1,0 +1,521 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#101827">
+
+<title>CHEMLAB — Тест по химии</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;background:#0b1220;color:#eef4ff;
+
+ font:16px/1.5 system-ui,Arial,sans-serif
+
+}
+
+.wrap{max-width:760px;margin:auto;padding:25px 16px}
+
+.brand{font-weight:900;letter-spacing:2px;color:#77e0b5}
+
+.hero{margin:35px 0 25px}
+
+.eyebrow{color:#77e0b5;font-size:12px;letter-spacing:2px;font-weight:800}
+
+h1{font-size:clamp(34px,8vw,52px);line-height:1.1;margin:10px 0}
+
+.muted{color:#a8b8ce}
+
+.card{background:#152238;border:1px solid #30435e;border-radius:20px;padding:24px}
+
+.stats{display:flex;gap:10px;margin:20px 0}
+
+.stats div{flex:1;background:#0d1727;border:1px solid #30435e;border-radius:12px;padding:12px}
+
+.stats b{display:block;font-size:20px}
+
+.stats small{color:#a8b8ce}
+
+button{font:inherit;cursor:pointer}
+
+.primary{
+
+ width:100%;border:0;border-radius:12px;padding:14px;
+
+ background:#77e0b5;color:#092219;font-weight:800
+
+}
+
+.secondary{
+
+ border:1px solid #425875;border-radius:11px;padding:12px;
+
+ background:transparent;color:#dce8f8
+
+}
+
+.hidden{display:none!important}
+
+.progress{display:flex;justify-content:space-between;color:#a8b8ce;font-size:13px}
+
+.track{height:7px;background:#0b1422;border-radius:9px;margin:10px 0 24px;overflow:hidden}
+
+.fill{height:100%;background:#77e0b5}
+
+.question{font-size:22px;font-weight:750;margin:12px 0 20px}
+
+.options{display:grid;gap:10px}
+
+.option{
+
+ display:flex;gap:12px;align-items:center;text-align:left;width:100%;
+
+ padding:14px;background:#101b2c;color:#eef4ff;
+
+ border:1px solid #30435e;border-radius:12px
+
+}
+
+.option.selected{border-color:#65b8ff;background:#18304a}
+
+.option.correct{border-color:#77e0b5;background:#12352f}
+
+.option.wrong{border-color:#ff9292;background:#3a202a}
+
+.option:disabled{cursor:default}
+
+.letter{background:#263750;border-radius:8px;padding:3px 9px}
+
+.feedback{margin-top:16px;padding:14px;background:#0d1727;border:1px solid #30435e;border-radius:12px;color:#c4d2e5}
+
+.actions{display:flex;gap:10px;margin-top:18px}
+
+.actions>*{flex:1}
+
+.score{font-size:58px;color:#77e0b5;font-weight:900;text-align:center}
+
+.review{border-top:1px solid #30435e;margin-top:20px;padding-top:12px}
+
+.review p{padding:10px 0;border-bottom:1px solid #30435e}
+
+.foot{text-align:center;color:#71839e;font-size:12px;margin:24px}
+
+@media(max-width:500px){
+
+ .card{padding:18px}
+
+ .actions{flex-direction:column}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="wrap">
+
+<div class="brand">⚗ CHEMLAB</div>
+
+<section class="hero">
+
+ <div class="eyebrow">ХИМИЯ · 9 КЛАСС</div>
+
+ <h1>Формулы и расчёты</h1>
+
+ <p class="muted">
+
+  Проверь, насколько хорошо ты знаешь формулы из конспекта.
+
+  В тесте 12 вопросов с объяснениями.
+
+ </p>
+
+</section>
+
+<section id="start" class="card">
+
+ <h2>Готов начать?</h2>
+
+ <p class="muted">Выбирай один вариант ответа. В конце увидишь результат и разбор.</p>
+
+ <div class="stats">
+
+  <div><b>12</b><small>вопросов</small></div>
+
+  <div><b>1</b><small>балл за ответ</small></div>
+
+  <div><b>∞</b><small>попыток</small></div>
+
+ </div>
+
+ <button class="primary" id="startBtn">Начать тест →</button>
+
+</section>
+
+<section id="quiz" class="card hidden">
+
+ <div class="progress">
+
+  <span id="counter"></span>
+
+  <span id="points"></span>
+
+ </div>
+
+ <div class="track"><div id="bar" class="fill"></div></div>
+
+ <div class="eyebrow">ВЫБЕРИ ОТВЕТ</div>
+
+ <div class="question" id="prompt"></div>
+
+ <div class="options" id="options"></div>
+
+ <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+
+ <div class="actions">
+
+  <button class="secondary" id="quit">Завершить</button>
+
+  <button class="primary" id="next" disabled>Ответить</button>
+
+ </div>
+
+</section>
+
+<section id="result" class="card hidden">
+
+ <div class="eyebrow">ТЕСТ ЗАВЕРШЁН</div>
+
+ <h2 id="heading"></h2>
+
+ <div class="score" id="score"></div>
+
+ <p class="muted" id="summary"></p>
+
+ <button class="primary" id="again">Пройти ещё раз ↻</button>
+
+ <div class="review" id="review"></div>
+
+</section>
+
+<div class="foot">CHEMLAB · Тренажёр по формулам</div>
+
+</main>
+
+<script>
+
+const data=[
+
+["Как найти массу одного атома элемента?",[
+
+"m(Э) = Ar(Э) · 1 а.е.м.",
+
+"m(Э) = Mr(Э) · 1 моль",
+
+"m(Э) = Ar(Э) / 1 а.е.м.",
+
+"m(Э) = n · M"
+
+],0,"Масса атома равна относительной атомной массе, умноженной на атомную единицу массы."],
+
+["Чему приблизительно равна 1 а.е.м. в килограммах?",[
+
+"1,66 · 10⁻²⁷ кг","6,02 · 10²³ кг","22,4 кг","1,66 · 10⁻²⁴ кг"
+
+],0,"1 а.е.м. ≈ 1,66 · 10⁻²⁷ кг (или 1,66 · 10⁻²⁴ г)."],
+
+["Как вычислить массовую долю элемента в веществе?",[
+
+"ω(Э) = Ar(Э) · n / Mr(вещества) · 100%",
+
+"ω = m / V · 100%",
+
+"ω = n / V · 100%",
+
+"ω = Mr / Ar · 100%"
+
+],0,"Используется относительная атомная масса элемента, число его атомов и Mr вещества."],
+
+["Как найти массовую долю вещества в смеси?",[
+
+"ω = m(вещества) / m(смеси) · 100%",
+
+"ω = m(смеси) / m(вещества) · 100%",
+
+"ω = V / Vm",
+
+"ω = n / V"
+
+],0,"Массу вещества делят на общую массу смеси и умножают на 100%."],
+
+["Как найти количество вещества по массе?",[
+
+"n = m / M","n = M / m","n = V · Vm","n = N · NA"
+
+],0,"Количество вещества равно массе, делённой на молярную массу."],
+
+["Как соотносятся M и Mr по числовому значению?",[
+
+"M численно равна Mr, но единицы разные",
+
+"M всегда в 100 раз больше Mr",
+
+"Mr выражается в г/моль",
+
+"M равна Ar каждого элемента"
+
+],0,"Числовые значения совпадают, но M измеряется в г/моль, а Mr безразмерна."],
+
+["Как найти количество вещества газа по объёму?",[
+
+"n = V / Vm","n = Vm / V","n = V · Vm","n = m / Vm"
+
+],0,"Количество вещества газа равно объёму, делённому на молярный объём."],
+
+["Чему равен молярный объём газа при нормальных условиях?",[
+
+"22,4 дм³/моль","2,24 дм³/моль","24 дм³/моль","22,4 г/моль"
+
+],0,"При нормальных условиях Vm = 22,4 дм³/моль."],
+
+["Как найти количество вещества по числу частиц?",[
+
+"n = N / NA","n = NA / N","n = N · NA","n = m / NA"
+
+],0,"Число частиц делят на постоянную Авогадро."],
+
+["Чему равна постоянная Авогадро?",[
+
+"6,02 · 10²³ моль⁻¹",
+
+"1,66 · 10⁻²⁷ моль⁻¹",
+
+"22,4 моль⁻¹",
+
+"6,02 · 10⁻²³ моль⁻¹"
+
+],0,"NA = 6,02 · 10²³ моль⁻¹."],
+
+["Из чего складывается масса раствора?",[
+
+"Из массы растворённого вещества и растворителя",
+
+"Из массы вещества и объёма раствора",
+
+"Из массы растворителя и плотности",
+
+"Из количества вещества и молярного объёма"
+
+],0,"Масса раствора = масса растворённого вещества + масса растворителя."],
+
+["Как найти молярную концентрацию?",[
+
+"C = n / V(раствора)","C = V(раствора) / n","C = m · V","C = n · V"
+
+],0,"Молярная концентрация равна количеству вещества, делённому на объём раствора."]
+
+];
+
+const $=id=>document.getElementById(id);
+
+let qs=[],i=0,score=0,choice=null,locked=false,log=[];
+
+function shuffle(a){
+
+ return [...a].sort(()=>Math.random()-.5);
+
+}
+
+function begin(){
+
+ qs=shuffle(data);
+
+ i=0;score=0;log=[];
+
+ $("start").classList.add("hidden");
+
+ $("result").classList.add("hidden");
+
+ $("quiz").classList.remove("hidden");
+
+ draw();
+
+}
+
+function draw(){
+
+ choice=null;locked=false;
+
+ let q=qs[i];
+
+ $("counter").textContent="Вопрос "+(i+1)+" из "+qs.length;
+
+ $("points").textContent="Баллы: "+score;
+
+ $("bar").style.width=(i/qs.length*100)+"%";
+
+ $("prompt").textContent=q[0];
+
+ $("feedback").classList.add("hidden");
+
+ $("next").disabled=true;
+
+ $("next").textContent="Ответить";
+
+ $("options").innerHTML="";
+
+ q[1].forEach((v,j)=>{
+
+  let b=document.createElement("button");
+
+  b.className="option";
+
+  let l=document.createElement("span");
+
+  l.className="letter";
+
+  l.textContent=["А","Б","В","Г"][j];
+
+  let t=document.createElement("span");
+
+  t.textContent=v;
+
+  b.append(l,t);
+
+  b.onclick=()=>pick(j);
+
+  $("options").append(b);
+
+ });
+
+}
+
+function pick(j){
+
+ if(locked)return;
+
+ choice=j;
+
+ [...$("options").children].forEach((b,k)=>{
+
+  b.classList.toggle("selected",k===j);
+
+ });
+
+ $("next").disabled=false;
+
+}
+
+function advance(){
+
+ if(!locked){
+
+  if(choice===null)return;
+
+  locked=true;
+
+  let q=qs[i],ok=choice===q[2];
+
+  if(ok)score++;
+
+  log.push({
+
+   q:q[0],mine:q[1][choice],right:q[1][q[2]],ok
+
+  });
+
+  [...$("options").children].forEach((b,j)=>{
+
+   b.disabled=true;
+
+   if(j===q[2])b.classList.add("correct");
+
+   else if(j===choice)b.classList.add("wrong");
+
+  });
+
+  $("feedback").textContent=(ok?"Верно! ":"Неверно. ")+q[3];
+
+  $("feedback").classList.remove("hidden");
+
+  $("next").textContent=i===qs.length-1?"Результат →":"Далее →";
+
+  $("points").textContent="Баллы: "+score;
+
+ }else{
+
+  if(++i<qs.length)draw();
+
+  else finish();
+
+ }
+
+}
+
+function finish(){
+
+ $("quiz").classList.add("hidden");
+
+ $("result").classList.remove("hidden");
+
+ $("score").textContent=score+"/"+qs.length;
+
+ $("heading").textContent=
+
+  score>=11?"Отлично!":
+
+  score>=8?"Хороший результат!":
+
+  score>=5?"Неплохо, продолжай!":
+
+  "Повтори формулы и попробуй снова";
+
+ $("summary").textContent=
+
+  score>=10?"Ты отлично знаешь формулы из конспекта.":
+
+  "Посмотри разбор ответов ниже — он поможет повторить материал.";
+
+ $("review").innerHTML="<h3>Разбор ответов</h3>"+
+
+  log.map((x,j)=>"<p><b>"+(j+1)+". "+x.q+"</b><br>"+
+
+  (x.ok?"✓ Верно":
+
+  "✕ Твой ответ: "+x.mine+"<br>Правильный: "+x.right)+
+
+  "</p>").join("");
+
+}
+
+$("startBtn").onclick=begin;
+
+$("next").onclick=advance;
+
+$("again").onclick=begin;
+
+$("quit").onclick=()=>{
+
+ if(confirm("Завершить тест и посмотреть результат?"))finish();
+
+};
+
+</script>
+
+</body>
+
+</html>
