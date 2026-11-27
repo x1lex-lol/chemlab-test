@@ -10,113 +10,275 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#090d18">
 
-<title>CHEMLAB — Тест по химии</title>
+<title>CHEMLAB — Химия 9 класс</title>
 
 <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+
+  --bg:#090d18;
+
+  --panel:#111827;
+
+  --panel2:#172235;
+
+  --border:#263449;
+
+  --text:#f1f5ff;
+
+  --muted:#91a0b8;
+
+  --accent:#7c6cff;
+
+  --cyan:#36d9e8;
+
+  --green:#42d69b;
+
+  --red:#ff667d;
+
+  --yellow:#ffc857;
+
+}
 
 *{box-sizing:border-box}
 
 body{
 
- margin:0;background:#0b1220;color:#eef4ff;
+  margin:0;background:var(--bg);color:var(--text);
 
- font:16px/1.5 system-ui,Arial,sans-serif
-
-}
-
-.wrap{max-width:760px;margin:auto;padding:25px 16px}
-
-.brand{font-weight:900;letter-spacing:2px;color:#77e0b5}
-
-.hero{margin:35px 0 25px}
-
-.eyebrow{color:#77e0b5;font-size:12px;letter-spacing:2px;font-weight:800}
-
-h1{font-size:clamp(34px,8vw,52px);line-height:1.1;margin:10px 0}
-
-.muted{color:#a8b8ce}
-
-.card{background:#152238;border:1px solid #30435e;border-radius:20px;padding:24px}
-
-.stats{display:flex;gap:10px;margin:20px 0}
-
-.stats div{flex:1;background:#0d1727;border:1px solid #30435e;border-radius:12px;padding:12px}
-
-.stats b{display:block;font-size:20px}
-
-.stats small{color:#a8b8ce}
-
-button{font:inherit;cursor:pointer}
-
-.primary{
-
- width:100%;border:0;border-radius:12px;padding:14px;
-
- background:#77e0b5;color:#092219;font-weight:800
+  font-family:Inter,Arial,sans-serif;min-height:100vh;
 
 }
 
-.secondary{
+button,input{font:inherit}
 
- border:1px solid #425875;border-radius:11px;padding:12px;
+button{cursor:pointer}
 
- background:transparent;color:#dce8f8
+.app{max-width:1150px;margin:auto;padding:24px}
+
+header{
+
+  display:flex;align-items:center;justify-content:space-between;
+
+  gap:15px;margin-bottom:32px;
 
 }
+
+.logo{display:flex;align-items:center;gap:12px}
+
+.logo-icon{
+
+  width:45px;height:45px;border-radius:14px;
+
+  display:grid;place-items:center;
+
+  background:linear-gradient(135deg,var(--accent),var(--cyan));
+
+  font-size:23px;font-weight:900;color:white;
+
+}
+
+.logo h1{font-size:21px;margin:0;font-weight:900;letter-spacing:1px}
+
+.logo small{color:var(--muted);font-size:10px;letter-spacing:2px}
+
+.profile{
+
+  background:var(--panel);border:1px solid var(--border);
+
+  padding:10px 15px;border-radius:14px;font-size:13px;
+
+}
+
+.hero{
+
+  padding:35px;border-radius:25px;
+
+  background:radial-gradient(circle at 90% 15%,#403a85 0,transparent 35%),
+
+  linear-gradient(130deg,#171d35,#101b2c);
+
+  border:1px solid #34365f;margin-bottom:25px;
+
+}
+
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px}
+
+.hero h2{font-size:clamp(28px,5vw,43px);margin:14px 0 10px}
+
+.hero p{color:#aab8d0;max-width:600px;line-height:1.7;margin:0}
+
+.stats{
+
+  display:grid;grid-template-columns:repeat(4,1fr);
+
+  gap:13px;margin:22px 0;
+
+}
+
+.stat,.card,.quiz-card{
+
+  background:var(--panel);border:1px solid var(--border);
+
+  border-radius:18px;padding:20px;
+
+}
+
+.stat small{color:var(--muted);font-size:12px}
+
+.stat strong{display:block;font-size:25px;margin-top:8px}
+
+.section-title{font-size:19px;margin:30px 0 15px}
+
+.modes{
+
+  display:grid;grid-template-columns:repeat(4,1fr);gap:13px;
+
+}
+
+.mode{
+
+  background:var(--panel);border:1px solid var(--border);
+
+  color:var(--text);padding:20px;border-radius:18px;
+
+  text-align:left;transition:.2s;
+
+}
+
+.mode:hover,.mode:focus{border-color:var(--accent);transform:translateY(-3px)}
+
+.mode .emoji{font-size:25px}
+
+.mode h3{font-size:15px;margin:13px 0 7px}
+
+.mode p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+
+.levels{display:flex;gap:10px;flex-wrap:wrap}
+
+.level{
+
+  padding:11px 16px;border:1px solid var(--border);
+
+  border-radius:12px;background:var(--panel);color:var(--muted);
+
+}
+
+.level.active{background:#282451;color:white;border-color:var(--accent)}
 
 .hidden{display:none!important}
 
-.progress{display:flex;justify-content:space-between;color:#a8b8ce;font-size:13px}
+.quiz-card{max-width:780px;margin:20px auto;padding:27px}
 
-.track{height:7px;background:#0b1422;border-radius:9px;margin:10px 0 24px;overflow:hidden}
+.quiz-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}
 
-.fill{height:100%;background:#77e0b5}
+.progress{height:6px;background:#263449;border-radius:20px;margin:18px 0 25px;overflow:hidden}
 
-.question{font-size:22px;font-weight:750;margin:12px 0 20px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:.3s}
 
-.options{display:grid;gap:10px}
+.question{font-size:23px;line-height:1.5;margin:20px 0}
 
-.option{
+.hint{color:var(--muted);font-size:13px;line-height:1.6}
 
- display:flex;gap:12px;align-items:center;text-align:left;width:100%;
+.answers{display:grid;gap:10px;margin:20px 0}
 
- padding:14px;background:#101b2c;color:#eef4ff;
+.answer{
 
- border:1px solid #30435e;border-radius:12px
+  padding:15px;border-radius:13px;border:1px solid var(--border);
+
+  background:var(--panel2);color:var(--text);text-align:left;
+
+  transition:.2s;
 
 }
 
-.option.selected{border-color:#65b8ff;background:#18304a}
+.answer:hover{border-color:var(--accent)}
 
-.option.correct{border-color:#77e0b5;background:#12352f}
+.answer.correct{border-color:var(--green);background:#12352e}
 
-.option.wrong{border-color:#ff9292;background:#3a202a}
+.answer.wrong{border-color:var(--red);background:#3a202c}
 
-.option:disabled{cursor:default}
+.answer:disabled{cursor:default}
 
-.letter{background:#263750;border-radius:8px;padding:3px 9px}
+.answer-input{
 
-.feedback{margin-top:16px;padding:14px;background:#0d1727;border:1px solid #30435e;border-radius:12px;color:#c4d2e5}
+  width:100%;padding:16px;background:var(--panel2);
 
-.actions{display:flex;gap:10px;margin-top:18px}
+  border:1px solid var(--border);border-radius:13px;
 
-.actions>*{flex:1}
+  color:white;outline:none;margin:12px 0;
 
-.score{font-size:58px;color:#77e0b5;font-weight:900;text-align:center}
+}
 
-.review{border-top:1px solid #30435e;margin-top:20px;padding-top:12px}
+.answer-input:focus{border-color:var(--accent)}
 
-.review p{padding:10px 0;border-bottom:1px solid #30435e}
+.primary,.secondary{
 
-.foot{text-align:center;color:#71839e;font-size:12px;margin:24px}
+  padding:13px 19px;border-radius:12px;border:0;
 
-@media(max-width:500px){
+  font-weight:800;
 
- .card{padding:18px}
+}
 
- .actions{flex-direction:column}
+.primary{background:linear-gradient(100deg,var(--accent),#6254d9);color:white}
+
+.secondary{background:var(--panel2);border:1px solid var(--border);color:white}
+
+.primary:disabled{opacity:.4;cursor:not-allowed}
+
+.feedback{padding:15px;border-radius:13px;margin:15px 0;line-height:1.6;font-size:13px}
+
+.feedback.good{background:#12352e;color:#a6f2d5}
+
+.feedback.bad{background:#3a202c;color:#ffb6c1}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+.bottom-note{color:var(--muted);font-size:12px;text-align:center;margin:35px 0}
+
+.formula{
+
+  background:#171d35;border:1px solid #34365f;
+
+  border-radius:12px;padding:15px;margin:15px 0;
+
+  font-size:17px;text-align:center;color:#b8c5ff;
+
+}
+
+.result{text-align:center;padding:35px 15px}
+
+.result .score{font-size:55px;font-weight:900;margin:15px}
+
+.result h2{font-size:28px}
+
+@media(max-width:750px){
+
+  .stats{grid-template-columns:repeat(2,1fr)}
+
+  .modes{grid-template-columns:repeat(2,1fr)}
+
+  .hero{padding:25px}
+
+}
+
+@media(max-width:430px){
+
+  .app{padding:15px}
+
+  .modes{grid-template-columns:1fr 1fr;gap:9px}
+
+  .mode{padding:14px}
+
+  .mode h3{font-size:13px}
+
+  .quiz-card{padding:18px}
+
+  .question{font-size:19px}
 
 }
 
@@ -126,393 +288,759 @@ button{font:inherit;cursor:pointer}
 
 <body>
 
-<main class="wrap">
+<div class="app">
 
-<div class="brand">⚗ CHEMLAB</div>
+<header>
 
-<section class="hero">
+  <div class="logo">
 
- <div class="eyebrow">ХИМИЯ · 9 КЛАСС</div>
+    <div class="logo-icon">⚗</div>
 
- <h1>Формулы и расчёты</h1>
+    <div>
 
- <p class="muted">
+      <h1>CHEMLAB</h1>
 
-  Проверь, насколько хорошо ты знаешь формулы из конспекта.
+      <small>CHEMISTRY LABORATORY</small>
 
-  В тесте 12 вопросов с объяснениями.
+    </div>
 
- </p>
+  </div>
 
-</section>
+  <div class="profile">⚡ <span id="headerXP">0</span> XP</div>
 
-<section id="start" class="card">
+</header>
 
- <h2>Готов начать?</h2>
+<main id="home">
 
- <p class="muted">Выбирай один вариант ответа. В конце увидишь результат и разбор.</p>
+  <section class="hero">
 
- <div class="stats">
+    <div class="eyebrow">CHEMISTRY • GRADE 9</div>
 
-  <div><b>12</b><small>вопросов</small></div>
+    <h2>Твоя лаборатория<br>знаний.</h2>
 
-  <div><b>1</b><small>балл за ответ</small></div>
+    <p>Изучай химические формулы, проверяй знания и повышай свой уровень. Каждый правильный ответ приближает тебя к мастерству.</p>
 
-  <div><b>∞</b><small>попыток</small></div>
+  </section>
 
- </div>
+  <div class="stats">
 
- <button class="primary" id="startBtn">Начать тест →</button>
+    <div class="stat"><small>Всего XP</small><strong id="xp">0</strong></div>
 
-</section>
+    <div class="stat"><small>Решено заданий</small><strong id="solved">0</strong></div>
 
-<section id="quiz" class="card hidden">
+    <div class="stat"><small>Точность</small><strong id="accuracy">0%</strong></div>
 
- <div class="progress">
+    <div class="stat"><small>Лучший результат</small><strong id="best">0%</strong></div>
 
-  <span id="counter"></span>
+  </div>
 
-  <span id="points"></span>
+  <h3 class="section-title">Выбери режим</h3>
 
- </div>
+  <div class="modes">
 
- <div class="track"><div id="bar" class="fill"></div></div>
+    <button class="mode" onclick="start('learn')">
 
- <div class="eyebrow">ВЫБЕРИ ОТВЕТ</div>
+      <div class="emoji">📚</div><h3>Обучение</h3>
 
- <div class="question" id="prompt"></div>
+      <p>Изучай формулы и закрепляй материал.</p>
 
- <div class="options" id="options"></div>
+    </button>
 
- <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+    <button class="mode" onclick="start('practice')">
 
- <div class="actions">
+      <div class="emoji">🧪</div><h3>Проверка знаний</h3>
 
-  <button class="secondary" id="quit">Завершить</button>
+      <p>Проверь, насколько хорошо знаешь химию.</p>
 
-  <button class="primary" id="next" disabled>Ответить</button>
+    </button>
 
- </div>
+    <button class="mode" onclick="start('exam')">
 
-</section>
+      <div class="emoji">🎓</div><h3>Экзамен</h3>
 
-<section id="result" class="card hidden">
+      <p>12 заданий и 5 минут на выполнение.</p>
 
- <div class="eyebrow">ТЕСТ ЗАВЕРШЁН</div>
+    </button>
 
- <h2 id="heading"></h2>
+    <button class="mode" onclick="start('mistakes')">
 
- <div class="score" id="score"></div>
+      <div class="emoji">🔁</div><h3>Работа над ошибками</h3>
 
- <p class="muted" id="summary"></p>
+      <p>Повтори задания, в которых ошибался.</p>
 
- <button class="primary" id="again">Пройти ещё раз ↻</button>
+    </button>
 
- <div class="review" id="review"></div>
+  </div>
 
-</section>
+  <h3 class="section-title">Уровень сложности</h3>
 
-<div class="foot">CHEMLAB · Тренажёр по формулам</div>
+  <div class="levels">
+
+    <button class="level active" onclick="setLevel('easy',this)">🟢 Базовый</button>
+
+    <button class="level" onclick="setLevel('medium',this)">🟡 Средний</button>
+
+    <button class="level" onclick="setLevel('hard',this)">🔴 Продвинутый</button>
+
+  </div>
+
+  <h3 class="section-title">Справочник формул</h3>
+
+  <div class="card">
+
+    <p><b>Масса атома:</b> m(Э) = Ar(Э) · 1 а.е.м.</p>
+
+    <p><b>Массовая доля элемента:</b> ω(Э) = Ar(Э) · n / Mr · 100%</p>
+
+    <p><b>Количество вещества:</b> n = m / M</p>
+
+    <p><b>Количество газа:</b> n = V / Vm</p>
+
+    <p><b>Молярный объём:</b> Vm = 22,4 дм³/моль</p>
+
+    <p><b>Число частиц:</b> n = N / NA</p>
+
+    <p><b>Постоянная Авогадро:</b> NA = 6,02 · 10²³ моль⁻¹</p>
+
+    <p><b>Массовая доля вещества в смеси:</b> ω = m(вещества) / m(смеси) · 100%</p>
+
+    <p><b>Молярная концентрация:</b> C = n / V(раствора)</p>
+
+  </div>
 
 </main>
 
+<section id="quiz" class="hidden">
+
+  <div class="quiz-card">
+
+    <div class="quiz-top">
+
+      <span id="modeName">Проверка знаний</span>
+
+      <span id="counter">1 / 12</span>
+
+    </div>
+
+    <div class="progress"><div id="progressBar" style="width:0%"></div></div>
+
+    <div class="eyebrow" id="topic">ХИМИЯ</div>
+
+    <div class="question" id="question"></div>
+
+    <div class="hint" id="hint"></div>
+
+    <div id="answerArea"></div>
+
+    <div id="feedback"></div>
+
+    <div class="actions">
+
+      <button class="primary" id="checkBtn" onclick="checkAnswer()">Проверить ответ</button>
+
+      <button class="secondary hidden" id="nextBtn" onclick="nextQuestion()">Далее →</button>
+
+      <button class="secondary" onclick="skipQuestion()">Пропустить</button>
+
+      <button class="secondary" onclick="goHome()">Выход</button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="results" class="hidden">
+
+  <div class="quiz-card result">
+
+    <div class="eyebrow">РЕЗУЛЬТАТ ЗАВЕРШЁН</div>
+
+    <h2 id="resultTitle">Отличная работа!</h2>
+
+    <div class="score" id="resultScore">0%</div>
+
+    <p id="resultDescription" class="hint"></p>
+
+    <div class="stats">
+
+      <div class="stat"><small>Правильно</small><strong id="rightCount">0</strong></div>
+
+      <div class="stat"><small>Ошибки</small><strong id="wrongCount">0</strong></div>
+
+    </div>
+
+    <button class="primary" onclick="goHome()">Вернуться на главную</button>
+
+  </div>
+
+</section>
+
+<div class="bottom-note">CHEMLAB 2.0 • ТВОЯ ЦИФРОВАЯ ЛАБОРАТОРИЯ ХИМИИ</div>
+
+</div>
+
 <script>
 
-const data=[
+const questions = [
 
-["Как найти массу одного атома элемента?",[
+{
 
-"m(Э) = Ar(Э) · 1 а.е.м.",
+ topic:"Масса атома",
 
-"m(Э) = Mr(Э) · 1 моль",
+ q:"Как вычислить массу одного атома элемента?",
 
-"m(Э) = Ar(Э) / 1 а.е.м.",
+ type:"choice",level:"easy",
 
-"m(Э) = n · M"
+ options:["m(Э) = Ar(Э) · 1 а.е.м.","m(Э) = Mr · 100%","m(Э) = n / M","m(Э) = V / Vm"],
 
-],0,"Масса атома равна относительной атомной массе, умноженной на атомную единицу массы."],
+ answer:0,
 
-["Чему приблизительно равна 1 а.е.м. в килограммах?",[
+ explanation:"Массу одного атома находят умножением относительной атомной массы на атомную единицу массы."
 
-"1,66 · 10⁻²⁷ кг","6,02 · 10²³ кг","22,4 кг","1,66 · 10⁻²⁴ кг"
+},
 
-],0,"1 а.е.м. ≈ 1,66 · 10⁻²⁷ кг (или 1,66 · 10⁻²⁴ г)."],
+{
 
-["Как вычислить массовую долю элемента в веществе?",[
+ topic:"Атомная единица массы",
 
-"ω(Э) = Ar(Э) · n / Mr(вещества) · 100%",
+ q:"Чему приблизительно равна 1 а.е.м. в килограммах?",
 
-"ω = m / V · 100%",
+ type:"choice",level:"easy",
 
-"ω = n / V · 100%",
+ options:["1,66 · 10⁻²⁷ кг","6,02 · 10²³ кг","22,4 кг","1,66 · 10⁻²⁴ кг"],
 
-"ω = Mr / Ar · 100%"
+ answer:0,
 
-],0,"Используется относительная атомная масса элемента, число его атомов и Mr вещества."],
+ explanation:"1 а.е.м. приблизительно равна 1,66 · 10⁻²⁷ кг."
 
-["Как найти массовую долю вещества в смеси?",[
+},
 
-"ω = m(вещества) / m(смеси) · 100%",
+{
 
-"ω = m(смеси) / m(вещества) · 100%",
+ topic:"Массовая доля элемента",
 
-"ω = V / Vm",
+ q:"Выбери формулу массовой доли элемента в веществе.",
 
-"ω = n / V"
+ type:"choice",level:"medium",
 
-],0,"Массу вещества делят на общую массу смеси и умножают на 100%."],
+ options:["ω = Ar · n / Mr · 100%","ω = m / M","ω = V / Vm","ω = N / NA"],
 
-["Как найти количество вещества по массе?",[
+ answer:0,
 
-"n = m / M","n = M / m","n = V · Vm","n = N · NA"
+ explanation:"Массовую долю элемента рассчитывают по формуле ω(Э) = Ar(Э) · n / Mr · 100%."
 
-],0,"Количество вещества равно массе, делённой на молярную массу."],
+},
 
-["Как соотносятся M и Mr по числовому значению?",[
+{
 
-"M численно равна Mr, но единицы разные",
+ topic:"Массовая доля смеси",
 
-"M всегда в 100 раз больше Mr",
+ q:"Масса вещества составляет 20 г, а масса смеси — 100 г. Чему равна массовая доля?",
 
-"Mr выражается в г/моль",
+ type:"input",level:"medium",
 
-"M равна Ar каждого элемента"
+ answer:["20%","20"],
 
-],0,"Числовые значения совпадают, но M измеряется в г/моль, а Mr безразмерна."],
+ explanation:"ω = 20 / 100 · 100% = 20%."
 
-["Как найти количество вещества газа по объёму?",[
+},
 
-"n = V / Vm","n = Vm / V","n = V · Vm","n = m / Vm"
+{
 
-],0,"Количество вещества газа равно объёму, делённому на молярный объём."],
+ topic:"Количество вещества",
 
-["Чему равен молярный объём газа при нормальных условиях?",[
+ q:"Как выразить количество вещества через массу и молярную массу?",
 
-"22,4 дм³/моль","2,24 дм³/моль","24 дм³/моль","22,4 г/моль"
+ type:"input",level:"easy",
 
-],0,"При нормальных условиях Vm = 22,4 дм³/моль."],
+ answer:["n=m/m","n=m/mол","n = m / M","n=m/m"],
 
-["Как найти количество вещества по числу частиц?",[
+ explanation:"Количество вещества вычисляется по формуле n = m / M."
 
-"n = N / NA","n = NA / N","n = N · NA","n = m / NA"
+},
 
-],0,"Число частиц делят на постоянную Авогадро."],
+{
 
-["Чему равна постоянная Авогадро?",[
+ topic:"Молярная масса",
 
-"6,02 · 10²³ моль⁻¹",
+ q:"Чему численно равна молярная масса вещества?",
 
-"1,66 · 10⁻²⁷ моль⁻¹",
+ type:"choice",level:"easy",
 
-"22,4 моль⁻¹",
+ options:["Относительной молекулярной массе","Постоянной Авогадро","Объёму вещества","Массовой доле"],
 
-"6,02 · 10⁻²³ моль⁻¹"
+ answer:0,
 
-],0,"NA = 6,02 · 10²³ моль⁻¹."],
+ explanation:"Молярная масса численно равна относительной молекулярной массе, но имеет единицы измерения г/моль."
 
-["Из чего складывается масса раствора?",[
+},
 
-"Из массы растворённого вещества и растворителя",
+{
 
-"Из массы вещества и объёма раствора",
+ topic:"Количество газа",
 
-"Из массы растворителя и плотности",
+ q:"Как найти количество вещества газа через объём?",
 
-"Из количества вещества и молярного объёма"
+ type:"input",level:"medium",
 
-],0,"Масса раствора = масса растворённого вещества + масса растворителя."],
+ answer:["n=v/vm","n = V / Vm","n=v/vм"],
 
-["Как найти молярную концентрацию?",[
+ explanation:"Формула: n = V / Vm."
 
-"C = n / V(раствора)","C = V(раствора) / n","C = m · V","C = n · V"
+},
 
-],0,"Молярная концентрация равна количеству вещества, делённому на объём раствора."]
+{
+
+ topic:"Молярный объём",
+
+ q:"Чему равен молярный объём газа при нормальных условиях?",
+
+ type:"choice",level:"easy",
+
+ options:["22,4 дм³/моль","6,02 дм³/моль","1,66 дм³/моль","44,8 дм³/моль"],
+
+ answer:0,
+
+ explanation:"При нормальных условиях Vm = 22,4 дм³/моль."
+
+},
+
+{
+
+ topic:"Постоянная Авогадро",
+
+ q:"Какое значение имеет постоянная Авогадро?",
+
+ type:"choice",level:"easy",
+
+ options:["6,02 · 10²³ моль⁻¹","22,4 моль⁻¹","1,66 · 10⁻²⁷","100 моль⁻¹"],
+
+ answer:0,
+
+ explanation:"NA = 6,02 · 10²³ моль⁻¹."
+
+},
+
+{
+
+ topic:"Количество частиц",
+
+ q:"Запиши формулу нахождения количества вещества через число частиц.",
+
+ type:"input",level:"medium",
+
+ answer:["n=n/na","n = N / NA","n=n/6,02"],
+
+ explanation:"Количество вещества: n = N / NA."
+
+},
+
+{
+
+ topic:"Масса раствора",
+
+ q:"Из чего складывается масса раствора?",
+
+ type:"choice",level:"easy",
+
+ options:["Масса растворённого вещества + масса растворителя","Только масса воды","Масса вещества · объём","Масса вещества / объём"],
+
+ answer:0,
+
+ explanation:"Масса раствора равна сумме массы растворённого вещества и массы растворителя."
+
+},
+
+{
+
+ topic:"Молярная концентрация",
+
+ q:"Выбери формулу молярной концентрации.",
+
+ type:"choice",level:"medium",
+
+ options:["C = n / V","C = m / M","C = V / Vm","C = N / NA"],
+
+ answer:0,
+
+ explanation:"Молярная концентрация равна отношению количества вещества к объёму раствора."
+
+}
 
 ];
 
-const $=id=>document.getElementById(id);
+const defaultData = {
 
-let qs=[],i=0,score=0,choice=null,locked=false,log=[];
+ xp:0,solved:0,correct:0,best:0,mistakes:[]
 
-function shuffle(a){
+};
 
- return [...a].sort(()=>Math.random()-.5);
+let saved;
+
+try {
+
+ saved=Object.assign({},defaultData,JSON.parse(localStorage.getItem("chemlabData")||"{}"));
+
+} catch(e) { saved={...defaultData}; }
+
+let level="easy";
+
+let mode="practice";
+
+let pool=[];
+
+let index=0;
+
+let correct=0;
+
+let wrong=0;
+
+let answered=false;
+
+let examTimer=null;
+
+let timeLeft=300;
+
+function save(){
+
+ localStorage.setItem("chemlabData",JSON.stringify(saved));
+
+ updateStats();
 
 }
 
-function begin(){
+function updateStats(){
 
- qs=shuffle(data);
+ document.getElementById("xp").textContent=saved.xp;
 
- i=0;score=0;log=[];
+ document.getElementById("headerXP").textContent=saved.xp;
 
- $("start").classList.add("hidden");
+ document.getElementById("solved").textContent=saved.solved;
 
- $("result").classList.add("hidden");
+ document.getElementById("accuracy").textContent=
 
- $("quiz").classList.remove("hidden");
+ saved.solved?Math.round(saved.correct/saved.solved*100)+"%":"0%";
 
- draw();
+ document.getElementById("best").textContent=saved.best+"%";
 
 }
 
-function draw(){
+function setLevel(value,btn){
 
- choice=null;locked=false;
+ level=value;
 
- let q=qs[i];
+ document.querySelectorAll(".level").forEach(x=>x.classList.remove("active"));
 
- $("counter").textContent="Вопрос "+(i+1)+" из "+qs.length;
+ btn.classList.add("active");
 
- $("points").textContent="Баллы: "+score;
+}
 
- $("bar").style.width=(i/qs.length*100)+"%";
+function show(id){
 
- $("prompt").textContent=q[0];
+ ["home","quiz","results"].forEach(x=>document.getElementById(x).classList.add("hidden"));
 
- $("feedback").classList.add("hidden");
+ document.getElementById(id).classList.remove("hidden");
 
- $("next").disabled=true;
+}
 
- $("next").textContent="Ответить";
+function start(selectedMode){
 
- $("options").innerHTML="";
+ mode=selectedMode;
 
- q[1].forEach((v,j)=>{
+ index=0;correct=0;wrong=0;
 
-  let b=document.createElement("button");
+ pool=questions.filter(q=>{
 
-  b.className="option";
+  if(selectedMode==="mistakes")return saved.mistakes.includes(q.topic);
 
-  let l=document.createElement("span");
+  if(selectedMode==="exam")return true;
 
-  l.className="letter";
-
-  l.textContent=["А","Б","В","Г"][j];
-
-  let t=document.createElement("span");
-
-  t.textContent=v;
-
-  b.append(l,t);
-
-  b.onclick=()=>pick(j);
-
-  $("options").append(b);
+  return q.level===level || (level==="medium"&&q.level==="easy") || (level==="hard"&&q.level!=="easy");
 
  });
 
+ if(!pool.length){
+
+  alert("Пока нет ошибок для повторения. Сначала пройди тест!");
+
+  return;
+
+ }
+
+ if(selectedMode==="exam"){
+
+  pool=[...questions].sort(()=>Math.random()-.5);
+
+  timeLeft=300;
+
+  clearInterval(examTimer);
+
+  examTimer=setInterval(()=>{
+
+   timeLeft--;
+
+   if(document.getElementById("quiz").classList.contains("hidden"))return;
+
+   document.getElementById("modeName").textContent="Экзамен • "+Math.floor(timeLeft/60)+":"+String(timeLeft%60).padStart(2,"0");
+
+   if(timeLeft<=0)finish();
+
+  },1000);
+
+ }
+
+ const names={learn:"Обучение",practice:"Проверка знаний",exam:"Экзамен",mistakes:"Работа над ошибками"};
+
+ document.getElementById("modeName").textContent=names[mode];
+
+ show("quiz");
+
+ render();
+
 }
 
-function pick(j){
+function render(){
 
- if(locked)return;
+ if(index>=pool.length){finish();return;}
 
- choice=j;
+ answered=false;
 
- [...$("options").children].forEach((b,k)=>{
+ const q=pool[index];
 
-  b.classList.toggle("selected",k===j);
+ document.getElementById("counter").textContent=(index+1)+" / "+pool.length;
 
- });
+ document.getElementById("progressBar").style.width=(index/pool.length*100)+"%";
 
- $("next").disabled=false;
+ document.getElementById("topic").textContent=q.topic.toUpperCase();
 
-}
+ document.getElementById("question").textContent=q.q;
 
-function advance(){
+ document.getElementById("hint").textContent=mode==="learn"?"Подумай над заданием и попробуй ответить самостоятельно.":"Выбери правильный ответ или введи формулу.";
 
- if(!locked){
+ document.getElementById("feedback").innerHTML="";
 
-  if(choice===null)return;
+ document.getElementById("checkBtn").classList.remove("hidden");
 
-  locked=true;
+ document.getElementById("checkBtn").disabled=false;
 
-  let q=qs[i],ok=choice===q[2];
+ document.getElementById("nextBtn").classList.add("hidden");
 
-  if(ok)score++;
+ const area=document.getElementById("answerArea");
 
-  log.push({
+ area.innerHTML="";
 
-   q:q[0],mine:q[1][choice],right:q[1][q[2]],ok
+ if(q.type==="choice"){
+
+  const list=document.createElement("div");
+
+  list.className="answers";
+
+  q.options.forEach((option,i)=>{
+
+   const b=document.createElement("button");
+
+   b.className="answer";
+
+   b.textContent=String.fromCharCode(65+i)+". "+option;
+
+   b.onclick=()=>selectAnswer(i);
+
+   list.appendChild(b);
 
   });
 
-  [...$("options").children].forEach((b,j)=>{
-
-   b.disabled=true;
-
-   if(j===q[2])b.classList.add("correct");
-
-   else if(j===choice)b.classList.add("wrong");
-
-  });
-
-  $("feedback").textContent=(ok?"Верно! ":"Неверно. ")+q[3];
-
-  $("feedback").classList.remove("hidden");
-
-  $("next").textContent=i===qs.length-1?"Результат →":"Далее →";
-
-  $("points").textContent="Баллы: "+score;
+  area.appendChild(list);
 
  }else{
 
-  if(++i<qs.length)draw();
+  const input=document.createElement("input");
 
-  else finish();
+  input.className="answer-input";
+
+  input.id="typedAnswer";
+
+  input.placeholder="Введи свой ответ...";
+
+  input.autocomplete="off";
+
+  area.appendChild(input);
 
  }
 
 }
 
-function finish(){
+let selected=null;
 
- $("quiz").classList.add("hidden");
+function selectAnswer(i){
 
- $("result").classList.remove("hidden");
+ if(answered)return;
 
- $("score").textContent=score+"/"+qs.length;
+ selected=i;
 
- $("heading").textContent=
+ document.querySelectorAll(".answer").forEach((b,j)=>{
 
-  score>=11?"Отлично!":
+  b.style.borderColor=j===i?"var(--accent)":"";
 
-  score>=8?"Хороший результат!":
+  b.style.background=j===i?"#282451":"";
 
-  score>=5?"Неплохо, продолжай!":
-
-  "Повтори формулы и попробуй снова";
-
- $("summary").textContent=
-
-  score>=10?"Ты отлично знаешь формулы из конспекта.":
-
-  "Посмотри разбор ответов ниже — он поможет повторить материал.";
-
- $("review").innerHTML="<h3>Разбор ответов</h3>"+
-
-  log.map((x,j)=>"<p><b>"+(j+1)+". "+x.q+"</b><br>"+
-
-  (x.ok?"✓ Верно":
-
-  "✕ Твой ответ: "+x.mine+"<br>Правильный: "+x.right)+
-
-  "</p>").join("");
+ });
 
 }
 
-$("startBtn").onclick=begin;
+function normalize(s){
 
-$("next").onclick=advance;
+ return String(s).toLowerCase().replace(/\s/g,"").replace(/[·×]/g,"*").replace(/,/g,".");
 
-$("again").onclick=begin;
+}
 
-$("quit").onclick=()=>{
+function checkAnswer(){
 
- if(confirm("Завершить тест и посмотреть результат?"))finish();
+ if(answered)return;
 
-};
+ const q=pool[index];
+
+ let ok=false;
+
+ if(q.type==="choice"){
+
+  if(selected===null){alert("Сначала выбери вариант ответа.");return;}
+
+  ok=selected===q.answer;
+
+  document.querySelectorAll(".answer").forEach((b,i)=>{
+
+   b.disabled=true;
+
+   if(i===q.answer)b.classList.add("correct");
+
+   else if(i===selected&&!ok)b.classList.add("wrong");
+
+  });
+
+ }else{
+
+  const input=document.getElementById("typedAnswer");
+
+  if(!input.value.trim()){input.focus();return;}
+
+  ok=q.answer.some(a=>normalize(a)===normalize(input.value));
+
+  input.disabled=true;
+
+ }
+
+ answered=true;
+
+ if(ok){
+
+  correct++;
+
+  saved.xp+=10;
+
+  saved.solved++;
+
+  saved.correct++;
+
+  saved.mistakes=saved.mistakes.filter(x=>x!==q.topic);
+
+ }else{
+
+  wrong++;
+
+  saved.solved++;
+
+  if(!saved.mistakes.includes(q.topic))saved.mistakes.push(q.topic);
+
+ }
+
+ save();
+
+ const feedback=document.getElementById("feedback");
+
+ feedback.className="feedback "+(ok?"good":"bad");
+
+ feedback.innerHTML=(ok?"✓ Правильно!":"✕ Не совсем верно.")+"<br>"+q.explanation;
+
+ document.getElementById("checkBtn").classList.add("hidden");
+
+ document.getElementById("nextBtn").classList.remove("hidden");
+
+}
+
+function nextQuestion(){
+
+ index++;
+
+ selected=null;
+
+ render();
+
+}
+
+function skipQuestion(){
+
+ if(answered){nextQuestion();return;}
+
+ wrong++;
+
+ const q=pool[index];
+
+ if(!saved.mistakes.includes(q.topic))saved.mistakes.push(q.topic);
+
+ save();
+
+ index++;
+
+ selected=null;
+
+ render();
+
+}
+
+function finish(){
+
+ clearInterval(examTimer);
+
+ const total=correct+wrong;
+
+ const score=total?Math.round(correct/total*100):0;
+
+ saved.best=Math.max(saved.best,score);
+
+ save();
+
+ document.getElementById("resultScore").textContent=score+"%";
+
+ document.getElementById("rightCount").textContent=correct;
+
+ document.getElementById("wrongCount").textContent=wrong;
+
+ document.getElementById("resultTitle").textContent=
+
+ score>=85?"Превосходно! 🏆":score>=60?"Хороший результат! ⚗":"Есть над чем поработать!";
+
+ document.getElementById("resultDescription").textContent=
+
+ "Ты ответил правильно на "+correct+" из "+total+" заданий. Получено XP: "+(correct*10)+".";
+
+ document.getElementById("progressBar").style.width="100%";
+
+ show("results");
+
+}
+
+function goHome(){
+
+ clearInterval(examTimer);
+
+ updateStats();
+
+ show("home");
+
+}
+
+updateStats();
 
 </script>
 
