@@ -1,769 +1,118 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="ru">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta name="theme-color" content="#090d18">
-
-<title>CHEMLAB 3.0</title>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d18">
+<title>CHEMLAB 3.2</title>
 <style>
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root{--bg:#090d18;--panel:#111a2b;--panel2:#19253a;--border:#293952;--text:#f2f5ff;--muted:#9baac1;--purple:#8274ff;--cyan:#3bd7e8;--green:#43d6a0;--red:#ff667d}
-
-*{box-sizing:border-box}
-
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-
-button,input{font:inherit}
-
-button{cursor:pointer}
-
-.app{max-width:1200px;margin:auto;padding:22px}
-
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px;gap:12px}
-
-.logo{display:flex;align-items:center;gap:12px}
-
-.logoIcon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--cyan));font-size:25px}
-
-.logo h1{font-size:21px;margin:0;font-weight:900;letter-spacing:1px}
-
-.logo small{font-size:10px;color:var(--muted);letter-spacing:2px}
-
-.xp{background:var(--panel);border:1px solid var(--border);padding:12px 16px;border-radius:13px;font-size:13px}
-
-.hero{padding:35px;border-radius:25px;background:radial-gradient(circle at 90% 15%,#453b8b,transparent 35%),linear-gradient(130deg,#171e38,#101b2c);border:1px solid #34365f}
-
-.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px}
-
-.hero h2{font-size:clamp(29px,5vw,46px);margin:14px 0}
-
-.hero p{color:#b4bfd2;line-height:1.7;max-width:650px}
-
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
-
-.stat,.card,.topic,.quiz{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:19px}
-
-.stat small{color:var(--muted)}
-
-.stat strong{display:block;font-size:25px;margin-top:8px}
-
-h3.section{margin:30px 0 15px;font-size:19px}
-
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-
-.topic{cursor:pointer;transition:.2s}
-
-.topic:hover{border-color:var(--purple);transform:translateY(-2px)}
-
-.topic .ico{font-size:24px}
-
-.topic h4{margin:12px 0 7px;font-size:15px}
-
-.topic p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
-
-.tag{display:inline-block;font-size:10px;color:var(--cyan);margin-top:12px}
-
-.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;background:linear-gradient(100deg,var(--purple),#6154d7);color:white}
-
-.btn.secondary{background:var(--panel2);border:1px solid var(--border)}
-
-.btn:disabled{opacity:.4}
-
-.row{display:flex;gap:10px;flex-wrap:wrap}
-
-.hidden{display:none!important}
-
-.formula{background:#1b2440;border:1px solid #343d65;border-radius:12px;padding:15px;margin:12px 0;color:#d0d5ff;line-height:1.7}
-
-.formula b{color:white}
-
-.quiz{max-width:820px;margin:20px auto;padding:25px}
-
-.quizTop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
-
-.progress{height:6px;background:#29364d;border-radius:10px;margin:18px 0 25px;overflow:hidden}
-
-.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan))}
-
-.question{font-size:22px;line-height:1.5;margin:20px 0}
-
-.answers{display:grid;gap:10px;margin:20px 0}
-
-.answer{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:15px;text-align:left;color:white}
-
-.answer:hover{border-color:var(--purple)}
-
-.answer.correct{border-color:var(--green);background:#12352e}
-
-.answer.wrong{border-color:var(--red);background:#3a202c}
-
-.answer:disabled{cursor:default}
-
-.field{width:100%;padding:15px;background:var(--panel2);border:1px solid var(--border);border-radius:12px;color:white;margin:12px 0;outline:none}
-
-.field:focus{border-color:var(--purple)}
-
-.feedback{padding:15px;border-radius:12px;margin:15px 0;font-size:13px;line-height:1.7}
-
-.good{background:#12352e;color:#a6f2d5}
-
-.bad{background:#3a202c;color:#ffb6c1}
-
-.result{text-align:center;padding:35px 10px}
-
-.resultScore{font-size:55px;font-weight:900;margin:15px}
-
-.muted{color:var(--muted);line-height:1.7}
-
-footer{text-align:center;color:var(--muted);font-size:11px;margin:35px 0}
-
-@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
-
-@media(max-width:460px){.app{padding:14px}.grid{grid-template-columns:1fr 1fr}.topic{padding:14px}.hero{padding:23px}.quiz{padding:17px}.question{font-size:19px}}
-
-</style>
-
-</head>
-
-<body>
-
-<div class="app">
-
-<header>
-
- <div class="logo"><div class="logoIcon">⚗</div><div><h1>CHEMLAB</h1><small>CHEMISTRY LABORATORY · 3.0</small></div></div>
-
- <div class="xp">⚡ <b id="xp">0</b> XP</div>
-
-</header>
-
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#1a2740;--line:#293952;--txt:#f2f5ff;--muted:#9baac1;--violet:#8274ff;--cyan:#3bd7e8;--green:#43d6a0;--red:#ff667d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#6f5bff20,transparent 35%),radial-gradient(ellipse at 90% 30%,#2bbede12,transparent 35%),var(--bg);color:var(--txt);font-family:Inter,Arial,sans-serif}.app{max-width:1200px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}.brand{display:flex;gap:12px;align-items:center}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,var(--violet),var(--cyan));display:grid;place-items:center;font-size:25px}.brand h1{font-size:21px;margin:0;font-weight:900;letter-spacing:1px}.brand small{font-size:10px;color:var(--muted);letter-spacing:2px}.xp{background:var(--panel);border:1px solid var(--line);padding:12px 15px;border-radius:12px;font-size:13px}.hero{padding:32px;border:1px solid #34365f;border-radius:24px;background:radial-gradient(circle at 90% 15%,#453b8b,transparent 35%),linear-gradient(130deg,#171e38,#101b2c);position:relative;overflow:hidden}.eyebrow{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:2px}.hero h2{font-size:clamp(29px,5vw,45px);margin:14px 0}.hero p,.muted{color:var(--muted);line-height:1.7}.hero p{max-width:670px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:18px 0}.stat,.card,.topic,.quiz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:7px}.section{font-size:19px;margin:28px 0 14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.topic{cursor:pointer;min-height:145px;background:linear-gradient(145deg,#151f33,#101827);transition:.2s}.topic:hover{border-color:var(--violet);transform:translateY(-3px)}.ico{width:40px;height:40px;display:grid;place-items:center;background:#252748;border-radius:12px;font-size:22px}.topic h4{margin:11px 0 6px;font-size:15px}.topic p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.tag{display:block;font-size:10px;color:var(--cyan);margin-top:11px}.btn{border:0;border-radius:11px;padding:13px 17px;font-weight:800;background:linear-gradient(100deg,var(--violet),#6154d7);color:white;cursor:pointer}.btn.secondary{background:var(--panel2);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:default}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hidden{display:none!important}.formula{background:#1b2440;border:1px solid #343d65;border-left:3px solid var(--violet);border-radius:11px;padding:14px;margin:10px 0;line-height:1.7;color:#d0d5ff}.formula b{color:white}.quiz{max-width:850px;margin:20px auto;padding:24px}.quizTop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;gap:10px}.progress{height:7px;background:#29364d;border-radius:9px;margin:16px 0 24px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .25s}.question{font-size:21px;line-height:1.55;margin:18px 0}.answers{display:grid;gap:9px;margin:18px 0}.answer{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:14px;text-align:left;color:white;line-height:1.5;cursor:pointer}.answer:hover{border-color:var(--violet)}.answer.correct{border-color:var(--green);background:#12352e}.answer.wrong{border-color:var(--red);background:#3a202c}.field{width:100%;padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;color:white;margin:10px 0;font:inherit}.field:focus{outline:1px solid var(--violet)}.feedback{padding:14px;border-radius:11px;margin:14px 0;font-size:13px;line-height:1.7}.good{background:#12352e;color:#a6f2d5}.bad{background:#3a202c;color:#ffb6c1}.result{text-align:center;padding:35px 12px}.score{font-size:55px;font-weight:900;margin:15px}.pill{font-size:10px;color:var(--cyan);border:1px solid #31516a;padding:5px 8px;border-radius:20px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:30px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:460px){.app{padding:13px}.hero{padding:22px}.grid{gap:8px}.topic{padding:13px;min-height:165px}.quiz{padding:16px}.question{font-size:18px}}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><div class="logo">⚗</div><div><h1>CHEMLAB</h1><small>CHEMISTRY LABORATORY · 3.2</small></div></div><div class="xp">⚡ <b id="xp">0</b> XP</div></header>
 <main id="home">
-
- <section class="hero">
-
-  <div class="eyebrow">CHEMISTRY • GRADE 9 • BELARUS</div>
-
-  <h2>Твоя лаборатория<br>химических знаний.</h2>
-
-  <p>Изучай теорию, запоминай формулы, составляй уравнения реакций и проверяй знания. Проходи темы и открывай новые уровни.</p>
-
-  <div class="row"><button class="btn" onclick="showSection('topics')">Начать обучение</button><button class="btn secondary" onclick="startExam()">Итоговый экзамен</button></div>
-
- </section>
-
- <div class="stats">
-
-  <div class="stat"><small>Всего XP</small><strong id="statXP">0</strong></div>
-
-  <div class="stat"><small>Решено заданий</small><strong id="statSolved">0</strong></div>
-
-  <div class="stat"><small>Точность</small><strong id="statAccuracy">0%</strong></div>
-
-  <div class="stat"><small>Лучший результат</small><strong id="statBest">0%</strong></div>
-
- </div>
-
- <section id="topics">
-
-  <h3 class="section">Учебные разделы</h3>
-
-  <div class="grid" id="topicGrid"></div>
-
-  <h3 class="section">Справочник формул</h3>
-
-  <div class="card" id="formulaBook"></div>
-
- </section>
-
+<section class="hero"><div class="eyebrow">CHEMISTRY • GRADE 9 • BELARUS</div><h2>Твоя лаборатория<br>химических знаний.</h2><p>Теория, формулы, расчёты и проверка знаний по химии за 9 класс. Вопросы переформулируются, порядок заданий и варианты ответов перемешиваются.</p><div class="row"><button class="btn" onclick="document.getElementById('topics').scrollIntoView({behavior:'smooth'})">Начать обучение</button><button class="btn secondary" onclick="startExam()">Итоговый экзамен</button></div></section>
+<div class="stats"><div class="stat"><small>Всего XP</small><strong id="statXP">0</strong></div><div class="stat"><small>Решено заданий</small><strong id="statSolved">0</strong></div><div class="stat"><small>Точность</small><strong id="statAccuracy">0%</strong></div><div class="stat"><small>Лучший результат</small><strong id="statBest">0%</strong></div></div>
+<section id="topics"><h3 class="section">Учебные разделы</h3><div class="grid" id="topicGrid"></div><h3 class="section">Справочник формул из конспекта</h3><div class="card" id="formulaBook"></div><h3 class="section">Мой прогресс по темам</h3><div class="card" id="topicProgress"></div></section>
 </main>
-
-<section id="lesson" class="hidden">
-
- <div class="row" style="justify-content:space-between;align-items:center">
-
-  <h3 id="lessonTitle"></h3><button class="btn secondary" onclick="showSection('topics')">← К темам</button>
-
- </div>
-
- <div class="card" id="lessonContent"></div>
-
- <div class="row" style="margin-top:15px">
-
-  <button class="btn" onclick="startTopicQuiz()">Перейти к проверке знаний →</button>
-
- </div>
-
-</section>
-
-<section id="quizSection" class="hidden">
-
- <div class="quiz">
-
-  <div class="quizTop"><span id="quizTitle">Проверка знаний</span><span id="counter"></span></div>
-
-  <div class="progress"><div id="bar"></div></div>
-
-  <div class="eyebrow" id="quizTopic"></div>
-
-  <div class="question" id="question"></div>
-
-  <div id="answerArea"></div>
-
-  <div id="feedback"></div>
-
-  <div class="row">
-
-   <button class="btn" id="check" onclick="check()">Проверить</button>
-
-   <button class="btn hidden" id="next" onclick="next()">Далее →</button>
-
-   <button class="btn secondary" onclick="exitQuiz()">Выйти</button>
-
-  </div>
-
- </div>
-
-</section>
-
-<section id="resultSection" class="hidden">
-
- <div class="quiz result">
-
-  <div class="eyebrow">РЕЗУЛЬТАТ</div>
-
-  <h2 id="resultTitle">Проверка завершена</h2>
-
-  <div class="resultScore" id="resultScore">0%</div>
-
-  <p class="muted" id="resultText"></p>
-
-  <div class="stats">
-
-   <div class="stat"><small>Правильно</small><strong id="right">0</strong></div>
-
-   <div class="stat"><small>Ошибки</small><strong id="wrong">0</strong></div>
-
-  </div>
-
-  <button class="btn" onclick="showSection('topics')">Вернуться к темам</button>
-
- </div>
-
-</section>
-
-<footer>CHEMLAB 3.0 · УЧИСЬ · ТРЕНИРУЙСЯ · ДОСТИГАЙ</footer>
-
-</div>
-
+<section id="lesson" class="hidden"><div class="row" style="justify-content:space-between"><h3 id="lessonTitle"></h3><button class="btn secondary" onclick="show('home')">← На главную</button></div><div class="card" id="lessonContent"></div><div class="row" style="margin-top:14px"><button class="btn" onclick="startTopicQuiz()">Начать проверку →</button></div></section>
+<section id="quizSection" class="hidden"><div class="quiz"><div class="quizTop"><span id="quizTitle">Проверка знаний</span><span id="counter"></span></div><div class="progress"><div id="bar"></div></div><div class="eyebrow" id="quizTopic"></div><div class="question" id="question"></div><div id="answerArea"></div><div id="feedback"></div><div class="row"><button class="btn" id="check" onclick="checkAnswer()">Проверить</button><button class="btn hidden" id="next" onclick="nextQuestion()">Далее →</button><button class="btn secondary" onclick="show('home')">Выйти</button></div></div></section>
+<section id="resultSection" class="hidden"><div class="quiz result"><div class="eyebrow">РЕЗУЛЬТАТ</div><h2 id="resultTitle"></h2><div class="score" id="resultScore">0%</div><p class="muted" id="resultText"></p><div class="stats"><div class="stat"><small>Правильно</small><strong id="right">0</strong></div><div class="stat"><small>Ошибки</small><strong id="wrong">0</strong></div></div><button class="btn" onclick="show('home')">Вернуться к темам</button></div></section>
+<footer>CHEMLAB 3.2 · УЧИСЬ · ТРЕНИРУЙСЯ · ДОСТИГАЙ</footer></div>
 <script>
-
 const lessons=[
-
-{ id:"formulas",icon:"📐",title:"Формулы и расчёты",desc:"Все формулы из твоего конспекта",theory:[
-
-["Масса атома","mₐ = Ar(Э) · 1 а.е.м."],
-
-["Атомная единица массы","1 а.е.м. ≈ 1,66 · 10⁻²⁷ кг = 1,66 · 10⁻²⁴ г = 1,66 · 10⁻²¹ мг"],
-
-["Масса молекулы","mм = Mr(вещества) · 1 а.е.м."],
-
-["Массовая доля элемента","ω(Э) = Ar(Э) · n / Mr · 100%"],
-
-["Массовая доля вещества в смеси","ω = m(вещества) / m(смеси) · 100%"],
-
-["Количество вещества","n = m / M"],
-
-["Молярная масса","M численно равна Mr, единицы измерения разные"],
-
-["Количество газа","n = V / Vm"],
-
-["Молярный объём при н.у.","Vm = 22,4 дм³/моль"],
-
-["Количество частиц","n = N / NA"],
-
-["Постоянная Авогадро","NA = 6,02 · 10²³ моль⁻¹"],
-
-["Масса раствора","m(р-ра) = m(раств. вещества) + m(растворителя)"],
-
-["Молярная концентрация","C = n / V(р-ра)"],
-
-["Масса раствора через плотность","m(р-ра) = V(р-ра) · ρ"],
-
-["Плотность","ρ = m / V"]
-
-],questions:[
-
-{q:"Как найти количество вещества через массу?",a:["n = m / M","n = V / Vm","n = N / NA"],c:0,e:"n = m / M — количество вещества равно отношению массы к молярной массе."},
-
-{q:"Чему равен молярный объём газа при нормальных условиях?",a:["22,4 дм³/моль","6,02 дм³/моль","1,66 дм³/моль"],c:0,e:"При нормальных условиях Vm = 22,4 дм³/моль."},
-
-{q:"Чему равна постоянная Авогадро?",a:["6,02 · 10²³ моль⁻¹","22,4 моль⁻¹","1,66 · 10⁻²⁷"],c:0,e:"NA = 6,02 · 10²³ моль⁻¹."},
-
-{q:"Масса вещества 20 г, масса смеси 100 г. Найди массовую долю.",input:true,answers:["20","20%"],e:"ω = 20 / 100 · 100% = 20%."},
-
-{q:"Как вычислить массу раствора через объём и плотность?",a:["m = V · ρ","m = V / ρ","m = n / M"],c:0,e:"Масса раствора равна произведению объёма на плотность."},
-
-{q:"Как вычислить массовую долю элемента в соединении?",a:["ω = Ar · n / Mr · 100%","ω = m / M","ω = N / NA"],c:0,e:"Используется отношение суммарной относительной атомной массы элемента к Mr соединения."},
-
-{q:"Масса растворённого вещества 10 г, растворителя 90 г. Масса раствора?",input:true,answers:["100","100г","100 г"],e:"10 + 90 = 100 г."},
-
-{q:"Запиши формулу молярной концентрации.",input:true,answers:["c=n/v","c = n / v","c=n/v(р-ра)","c=n/v(р-ра)"],e:"C = n / V(раствора)."}
-
-]},
-
-{ id:"oxides",icon:"🧱",title:"Оксиды",desc:"Основные, кислотные и амфотерные оксиды",theory:[
-
-["Определение","Оксиды — сложные вещества, состоящие из двух элементов, один из которых кислород."],
-
-["Основные оксиды","Обычно оксиды металлов: Na₂O, CaO, CuO."],
-
-["Кислотные оксиды","Обычно оксиды неметаллов: CO₂, SO₃, P₂O₅."],
-
-["Амфотерные оксиды","Проявляют свойства и основных, и кислотных оксидов: Al₂O₃, ZnO."],
-
-["Основные свойства","Основной оксид + кислота → соль + вода."],
-
-["Кислотные свойства","Кислотный оксид + основание → соль + вода."]
-
-],questions:[
-
-{q:"Какое вещество является кислотным оксидом?",a:["CO₂","CaO","Na₂O"],c:0,e:"CO₂ — кислотный оксид."},
-
-{q:"Какой оксид является амфотерным?",a:["Al₂O₃","SO₃","K₂O"],c:0,e:"Al₂O₃ проявляет амфотерные свойства."},
-
-{q:"Выбери основной оксид.",a:["CaO","CO₂","SO₂"],c:0,e:"CaO — основной оксид."},
-
-{q:"Сколько элементов входит в состав оксидов?",a:["Два","Три","Один"],c:0,e:"Оксиды — бинарные соединения."}
-
-]},
-
-{ id:"acids",icon:"🧪",title:"Кислоты",desc:"Состав, названия, классификация и свойства",theory:[
-
-["Определение","Кислоты — сложные вещества, содержащие атомы водорода, способные замещаться атомами металлов, и кислотный остаток."],
-
-["Бескислородные кислоты","HCl — соляная, H₂S — сероводородная."],
-
-["Кислородсодержащие кислоты","H₂SO₄ — серная, HNO₃ — азотная, H₂CO₃ — угольная, H₃PO₄ — фосфорная."],
-
-["Свойства","Кислоты реагируют с некоторыми металлами, основаниями, основными оксидами и солями."],
-
-["Индикаторы","Лакмус в кислой среде становится красным."]
-
-],questions:[
-
-{q:"Как называется H₂SO₄?",a:["Серная кислота","Соляная кислота","Азотная кислота"],c:0,e:"H₂SO₄ — серная кислота."},
-
-{q:"Какой кислотный остаток у HCl?",a:["Cl⁻","SO₄²⁻","NO₃⁻"],c:0,e:"Кислотный остаток соляной кислоты — Cl⁻."},
-
-{q:"Как изменяется цвет лакмуса в кислой среде?",a:["Красный","Синий","Зелёный"],c:0,e:"Лакмус в кислой среде краснеет."}
-
-]},
-
-{ id:"bases",icon:"🧴",title:"Основания и щёлочи",desc:"Состав, классификация и химические свойства",theory:[
-
-["Определение","Основания — сложные вещества, состоящие из катиона металла и одной или нескольких гидроксогрупп OH."],
-
-["Щёлочи","Растворимые в воде основания: NaOH, KOH, Ba(OH)₂."],
-
-["Нерастворимые основания","Например, Cu(OH)₂ и Fe(OH)₃."],
-
-["Реакция нейтрализации","Основание + кислота → соль + вода."],
-
-["Индикаторы","Фенолфталеин в щелочной среде становится малиновым."]
-
-],questions:[
-
-{q:"Какое вещество является щёлочью?",a:["NaOH","Cu(OH)₂","Fe(OH)₃"],c:0,e:"NaOH — растворимое основание, щёлочь."},
-
-{q:"Что образуется при реакции кислоты с основанием?",a:["Соль и вода","Только газ","Только металл"],c:0,e:"Это реакция нейтрализации."},
-
-{q:"Какой индикатор становится малиновым в щелочной среде?",a:["Фенолфталеин","Лакмус","Метилоранж"],c:0,e:"Фенолфталеин в щелочной среде приобретает малиновую окраску."}
-
-]},
-
-{ id:"salts",icon:"🧂",title:"Соли и кислотные остатки",desc:"Формулы, заряды, названия и валентности",theory:[
-
-["Определение","Соли — сложные вещества, состоящие из катионов металлов и анионов кислотных остатков."],
-
-["Хлорид","Cl⁻ — хлорид."],
-
-["Нитрат","NO₃⁻ — нитрат."],
-
-["Сульфат","SO₄²⁻ — сульфат."],
-
-["Карбонат","CO₃²⁻ — карбонат."],
-
-["Сульфит","SO₃²⁻ — сульфит."],
-
-["Фосфат","PO₄³⁻ — фосфат."],
-
-["Силикат","SiO₃²⁻ — силикат."],
-
-["Составление формул","Суммарный положительный заряд катионов должен равняться суммарному отрицательному заряду анионов."]
-
-],questions:[
-
-{q:"Какой заряд имеет сульфат-ион SO₄?",a:["2−","1−","3−"],c:0,e:"Сульфат-ион SO₄²⁻ имеет заряд 2−."},
-
-{q:"Как называется кислотный остаток NO₃⁻?",a:["Нитрат","Нитрит","Сульфат"],c:0,e:"NO₃⁻ — нитрат."},
-
-{q:"Какой заряд имеет фосфат-ион PO₄?",a:["3−","2−","1−"],c:0,e:"PO₄³⁻ — фосфат-ион."},
-
-{q:"Какой кислотный остаток у H₂CO₃?",a:["CO₃²⁻","SO₄²⁻","Cl⁻"],c:0,e:"H₂CO₃ — угольная кислота, её остаток CO₃²⁻."}
-
-]},
-
-{ id:"reactiontypes",icon:"⚙️",title:"Типы химических реакций",desc:"Соединение, разложение, замещение и обмен",theory:[
-
-["Соединение","Из нескольких веществ образуется одно: A + B → AB."],
-
-["Разложение","Из одного вещества образуется несколько: AB → A + B."],
-
-["Замещение","Простое вещество замещает элемент в сложном: A + BC → AC + B."],
-
-["Обмен","Два сложных вещества обмениваются составными частями: AB + CD → AD + CB."]
-
-],questions:[
-
-{q:"К какому типу относится реакция CaO + H₂O → Ca(OH)₂?",a:["Соединение","Разложение","Обмен"],c:0,e:"Из двух веществ образуется одно — реакция соединения."},
-
-{q:"К какому типу относится CaCO₃ → CaO + CO₂?",a:["Разложение","Соединение","Замещение"],c:0,e:"Одно вещество распадается на два."},
-
-{q:"К какому типу относится Zn + 2HCl → ZnCl₂ + H₂?",a:["Замещение","Соединение","Обмен"],c:0,e:"Цинк замещает водород в кислоте."},
-
-{q:"К какому типу относится NaOH + HCl → NaCl + H₂O?",a:["Обмен","Разложение","Соединение"],c:0,e:"Два сложных вещества обмениваются составными частями."}
-
-]},
-
-{ id:"electrolytes",icon:"⚡",title:"Электролиты",desc:"Сильные и слабые электролиты, диссоциация",theory:[
-
-["Электролиты","Вещества, растворы или расплавы которых проводят электрический ток благодаря наличию ионов."],
-
-["Неэлектролиты","Вещества, растворы которых практически не проводят электрический ток."],
-
-["Сильные электролиты","В водном растворе практически полностью распадаются на ионы: растворимые соли, сильные кислоты и щёлочи."],
-
-["Слабые электролиты","Диссоциируют частично: например, CH₃COOH и H₂CO₃."],
-
-["Диссоциация","Распад электролита на ионы при растворении в воде или плавлении."],
-
-["Пример","NaCl → Na⁺ + Cl⁻."]
-
-],questions:[
-
-{q:"Что называют электролитами?",a:["Вещества, растворы или расплавы которых проводят ток благодаря ионам","Только металлы","Вещества без ионов"],c:0,e:"Электропроводность электролитов связана с движением ионов."},
-
-{q:"Какой электролит является слабым?",a:["CH₃COOH","NaCl","NaOH"],c:0,e:"Уксусная кислота CH₃COOH — слабый электролит."},
-
-{q:"На какие ионы диссоциирует NaCl?",a:["Na⁺ и Cl⁻","Na²⁺ и Cl²⁻","Na⁻ и Cl⁺"],c:0,e:"NaCl → Na⁺ + Cl⁻."}
-
-]},
-
-{ id:"rio",icon:"🔬",title:"Реакции ионного обмена",desc:"Молекулярные и ионные уравнения",theory:[
-
-["Суть РИО","Реакции между электролитами в растворах, при которых ионы обмениваются партнёрами."],
-
-["Условия протекания","Образование осадка, газа или слабого электролита, например воды."],
-
-["Осадок","Нерастворимое вещество обозначают стрелкой вниз: ↓."],
-
-["Газ","Выделяющийся газ обозначают стрелкой вверх: ↑."],
-
-["Нейтрализация","H⁺ + OH⁻ → H₂O."],
-
-["Сокращённое ионное уравнение","Из полного ионного уравнения убирают ионы, которые не изменяются в ходе реакции."]
-
-],questions:[
-
-{q:"Что может быть признаком протекания РИО?",a:["Образование осадка","Изменение размера сосуда","Увеличение массы атома"],c:0,e:"РИО протекают до конца, если образуется осадок, газ или слабый электролит."},
-
-{q:"Запиши сокращённое ионное уравнение нейтрализации.",input:true,answers:["h++oh-=h2o","h+ + oh- = h2o","h⁺+oh⁻=h2o"],e:"H⁺ + OH⁻ → H₂O."},
-
-{q:"Какой символ используют для обозначения осадка?",a:["↓","↑","="],c:0,e:"Осадок обозначают стрелкой вниз."}
-
-]},
-
-{ id:"halogens",icon:"🧬",title:"Галогены",desc:"Фтор, хлор, бром, йод и их соединения",theory:[
-
-["Положение","Галогены — элементы 17-й группы периодической системы."],
-
-["Представители","Фтор F, хлор Cl, бром Br, йод I."],
-
-["Простые вещества","F₂, Cl₂, Br₂, I₂ — двухатомные молекулы."],
-
-["Изменение свойств","Сверху вниз активность галогенов в целом уменьшается."],
-
-["Хлор","Жёлто-зелёный газ с резким запахом. Ядовит; изучать его свойства следует только теоретически."],
-
-["Хлороводород","HCl — хлороводород; его водный раствор — соляная кислота."],
-
-["Хлориды","Соли соляной кислоты. Например, NaCl."]
-
-],questions:[
-
-{q:"Какие элементы относятся к галогенам?",a:["F, Cl, Br, I","O, S, Se","Na, K, Li"],c:0,e:"К галогенам относятся фтор, хлор, бром, йод и астат."},
-
-{q:"Какова формула молекулы хлора?",a:["Cl₂","Cl","HCl"],c:0,e:"Простое вещество хлор имеет формулу Cl₂."},
-
-{q:"Как называется водный раствор HCl?",a:["Соляная кислота","Серная кислота","Азотная кислота"],c:0,e:"Водный раствор хлороводорода — соляная кислота."},
-
-{q:"Как называется соль HCl?",a:["Хлорид","Сульфат","Нитрат"],c:0,e:"Соли соляной кислоты называют хлоридами."}
-
-]}
-
+{id:"formulas",icon:"📐",title:"Формулы и расчёты",desc:"Формулы из твоего конспекта",theory:[["Масса атома","mₐ = Ar(Э) · 1 а.е.м."],["Атомная единица массы","1 а.е.м. ≈ 1,66 · 10⁻²⁷ кг = 1,66 · 10⁻²⁴ г"],["Масса молекулы","mм = Mr(вещества) · 1 а.е.м."],["Массовая доля элемента","ω(Э) = Ar(Э) · n / Mr · 100%"],["Массовая доля вещества в смеси","ω = m(вещества) / m(смеси) · 100%"],["Количество вещества","n = m / M"],["Молярная масса","M численно равна Mr, единицы измерения разные"],["Количество газа","n = V / Vm"],["Молярный объём при н.у.","Vm = 22,4 дм³/моль"],["Количество частиц","n = N / NA"],["Постоянная Авогадро","NA = 6,02 · 10²³ моль⁻¹"],["Масса раствора","m(р-ра) = m(раств. вещества) + m(растворителя)"],["Молярная концентрация","C = n / V(р-ра)"],["Масса раствора через плотность","m(р-ра) = V(р-ра) · ρ"],["Плотность","ρ = m / V"]],questions:[
+{q:["Какая запись поможет найти количество вещества по известной массе?","Выбери формулу для расчёта n, если известны m и M.","Как связаны количество вещества, масса и молярная масса?"],a:["n = m / M","n = V / Vm","n = N / NA"],c:0,e:"Количество вещества находят делением массы на молярную массу."},
+{q:["Какой молярный объём газа принимают при нормальных условиях?","Вычисляя количество газа при н.у., какое значение Vm используют?","Укажи стандартное значение молярного объёма газа при н.у."],a:["22,4 дм³/моль","6,02 дм³/моль","1,66 дм³/моль"],c:0,e:"При нормальных условиях Vm = 22,4 дм³/моль."},
+{q:["Укажи значение постоянной Авогадро.","Какое число частиц содержится в одном моле?","Выбери правильную запись NA."],a:["6,02 · 10²³ моль⁻¹","22,4 моль⁻¹","1,66 · 10⁻²⁷"],c:0,e:"Постоянная Авогадро равна 6,02 · 10²³ моль⁻¹."},
+{q:["В смеси 20 г вещества, а масса всей смеси — 100 г. Найди массовую долю.","Определи процентное содержание вещества в смеси массой 100 г, если вещества 20 г.","Сколько процентов составляет 20 г вещества от 100 г смеси?"],input:true,answers:["20","20%"],e:"ω = 20 / 100 · 100% = 20%."},
+{q:["Как вычислить массу раствора, если известны объём и плотность?","Выбери формулу, связывающую массу, объём и плотность раствора.","Как найти массу раствора по V и ρ?"],a:["m = V · ρ","m = V / ρ","m = n / M"],c:0,e:"Масса равна произведению объёма на плотность."},
+{q:["Как рассчитывают массовую долю элемента в соединении?","Выбери выражение для ω элемента по Ar, числу атомов и Mr.","Какая формула подходит для определения массовой доли элемента?"],a:["ω = Ar · n / Mr · 100%","ω = m / M","ω = N / NA"],c:0,e:"Нужно разделить суммарную относительную атомную массу элемента на Mr соединения и умножить на 100%."},
+{q:["К 10 г вещества добавили 90 г растворителя. Найди массу раствора.","Определи общую массу раствора, если растворённого вещества 10 г, а растворителя 90 г.","Сколько граммов раствора получится из 10 г вещества и 90 г воды?"],input:true,answers:["100","100г","100 г"],e:"Масса раствора равна 10 + 90 = 100 г."},
+{q:["Как записывают формулу молярной концентрации?","Укажи выражение для концентрации через n и объём раствора.","Как определить C, если известны количество вещества и объём раствора?"],a:["C = n / V","C = m / M","C = V / Vm"],c:0,e:"Молярная концентрация — отношение количества вещества к объёму раствора."},
+{q:["Когда применяют выражение n = N / NA?","Какие данные нужны, чтобы воспользоваться формулой n = N / NA?","Как найти количество вещества по числу частиц?"],a:["Когда известно число частиц","Когда известна плотность","Когда известен только объём раствора"],c:0,e:"Формула позволяет найти количество вещества по числу частиц."},
+{q:["Mr воды равна 18. Чему равна масса одной молекулы в а.е.м.?","Определи массу молекулы H₂O, выраженную в атомных единицах массы.","Если Mr(H₂O) = 18, найди массу молекулы в а.е.м."],input:true,answers:["18","18а.е.м.","18 а.е.м."],e:"Масса молекулы в а.е.м. численно равна Mr, то есть 18."}]},
+{id:"oxides",icon:"🧱",title:"Оксиды",desc:"Основные, кислотные и амфотерные",theory:[["Определение","Оксиды — сложные вещества из двух элементов, один из которых кислород."],["Основные оксиды","Обычно оксиды металлов: Na₂O, CaO, CuO."],["Кислотные оксиды","Обычно оксиды неметаллов: CO₂, SO₃, P₂O₅."],["Амфотерные оксиды","Проявляют свойства и основных, и кислотных оксидов: Al₂O₃, ZnO."],["Химические свойства","Основный оксид + кислота → соль + вода; кислотный оксид + основание → соль + вода."]],questions:[
+{q:["Найди кислотный оксид среди предложенных веществ.","Какое соединение проявляет свойства кислотного оксида?","Выбери оксид неметалла."],a:["CO₂","CaO","Na₂O"],c:0,e:"CO₂ — кислотный оксид."},
+{q:["Какой оксид является амфотерным?","Укажи вещество, способное проявлять и основные, и кислотные свойства.","Выбери амфотерный оксид."],a:["Al₂O₃","SO₃","K₂O"],c:0,e:"Al₂O₃ — амфотерный оксид."},
+{q:["Определи характер оксида CaO.","К какому классу относится оксид кальция?","Как классифицируют CaO?"],a:["Основный","Кислотный","Амфотерный"],c:0,e:"CaO — основный оксид металла."},
+{q:["Сколько элементов входит в состав оксидов?","Оксиды относятся к бинарным соединениям. Сколько элементов в них?","Выбери число химических элементов в составе оксида."],a:["Два","Три","Один"],c:0,e:"Оксиды — соединения кислорода с ещё одним элементом."}]},
+{id:"acids",icon:"🧪",title:"Кислоты",desc:"Состав, названия и свойства",theory:[["Определение","Кислоты — сложные вещества, содержащие атомы водорода и кислотный остаток."],["Бескислородные кислоты","HCl — соляная, H₂S — сероводородная."],["Кислородсодержащие кислоты","H₂SO₄ — серная, HNO₃ — азотная, H₂CO₃ — угольная, H₃PO₄ — фосфорная."],["Свойства","Кислоты реагируют с некоторыми металлами, основаниями, основными оксидами и солями."],["Индикаторы","Лакмус в кислой среде становится красным."]],questions:[
+{q:["Как называется кислота H₂SO₄?","Укажи название вещества с формулой H₂SO₄.","Определи кислоту, обозначенную формулой H₂SO₄."],a:["Серная кислота","Соляная кислота","Азотная кислота"],c:0,e:"H₂SO₄ — серная кислота."},
+{q:["Какой кислотный остаток соответствует HCl?","Укажи анион, образующийся из соляной кислоты.","Назови кислотный остаток соляной кислоты."],a:["Cl⁻","SO₄²⁻","NO₃⁻"],c:0,e:"Кислотный остаток HCl — хлорид-ион Cl⁻."},
+{q:["Как изменится цвет лакмуса в кислой среде?","Какой цвет приобретает лакмус в растворе кислоты?","Выбери окраску лакмуса в кислой среде."],a:["Красный","Синий","Зелёный"],c:0,e:"В кислой среде лакмус становится красным."},
+{q:["Выбери формулу азотной кислоты.","Как записывают азотную кислоту?","Найди формулу HNO₃ среди названий кислот."],a:["HNO₃","H₂SO₄","H₂CO₃"],c:0,e:"Азотная кислота имеет формулу HNO₃."},
+{q:["Какая из кислот не содержит кислород?","Найди бескислородную кислоту.","Выбери кислоту, в формуле которой нет атомов кислорода."],a:["HCl","HNO₃","H₂SO₄"],c:0,e:"HCl — бескислородная кислота."}]},
+{id:"bases",icon:"🧴",title:"Основания и щёлочи",desc:"Классификация и свойства",theory:[["Определение","Основания — сложные вещества, состоящие из катиона металла и одной или нескольких гидроксогрупп OH."],["Щёлочи","Растворимые в воде основания: NaOH, KOH, Ba(OH)₂."],["Нерастворимые основания","Например, Cu(OH)₂ и Fe(OH)₃."],["Нейтрализация","Основание + кислота → соль + вода."],["Индикаторы","Фенолфталеин в щелочной среде становится малиновым."]],questions:[
+{q:["Какое вещество относится к щёлочам?","Выбери растворимое в воде основание.","Найди формулу щёлочи."],a:["NaOH","Cu(OH)₂","Fe(OH)₃"],c:0,e:"NaOH растворяется в воде и относится к щёлочам."},
+{q:["Какие продукты образуются при нейтрализации?","Что получается при взаимодействии кислоты со щёлочью?","Выбери продукты реакции кислоты с основанием."],a:["Соль и вода","Только газ","Только металл"],c:0,e:"При нейтрализации образуются соль и вода."},
+{q:["Какую окраску приобретает фенолфталеин в щелочной среде?","Что произойдёт с фенолфталеином в растворе щёлочи?","Выбери цвет фенолфталеина в щёлочи."],a:["Малиновую","Жёлтую","Синюю"],c:0,e:"В щелочной среде фенолфталеин становится малиновым."},
+{q:["Сколько гидроксогрупп в Ca(OH)₂?","Определи число групп OH в гидроксиде кальция.","Сосчитай гидроксогруппы в формуле Ca(OH)₂."],a:["Две","Одна","Три"],c:0,e:"Индекс 2 за скобками указывает на две группы OH."}]},
+{id:"salts",icon:"🧂",title:"Соли и кислотные остатки",desc:"Названия, заряды и составление формул",theory:[["Соли","Сложные вещества, состоящие из катионов металлов и анионов кислотных остатков."],["Хлорид","Cl⁻ — хлорид."],["Нитрат","NO₃⁻ — нитрат."],["Сульфат","SO₄²⁻ — сульфат."],["Карбонат","CO₃²⁻ — карбонат."],["Сульфит","SO₃²⁻ — сульфит."],["Фосфат","PO₄³⁻ — фосфат."],["Силикат","SiO₃²⁻ — силикат."],["Составление формул","Суммарный положительный заряд катионов равен суммарному отрицательному заряду анионов."]],questions:[
+{q:["Какой заряд имеет сульфат-ион SO₄?","Укажи заряд кислотного остатка серной кислоты.","Определи заряд SO₄ в составе солей."],a:["2−","1−","3−"],c:0,e:"Сульфат-ион SO₄²⁻ имеет заряд 2−."},
+{q:["Как называется кислотный остаток NO₃⁻?","Назови анион азотной кислоты.","Выбери название иона NO₃⁻."],a:["Нитрат","Нитрит","Сульфат"],c:0,e:"NO₃⁻ — нитрат."},
+{q:["Какой заряд у фосфат-иона PO₄?","Определи заряд кислотного остатка H₃PO₄.","Укажи заряд PO₄ в солях."],a:["3−","2−","1−"],c:0,e:"PO₄³⁻ — фосфат-ион."},
+{q:["Какой остаток образуется из угольной кислоты?","Выбери анион кислоты H₂CO₃.","Укажи формулу карбонат-иона."],a:["CO₃²⁻","SO₄²⁻","Cl⁻"],c:0,e:"Угольная кислота образует карбонат-ион CO₃²⁻."},
+{q:["Выбери формулу сульфата натрия.","Как записывается соль Na⁺ и SO₄²⁻?","Составь формулу сульфата натрия."],a:["Na₂SO₄","NaSO₄","Na₂SO₃"],c:0,e:"Два катиона Na⁺ уравновешивают заряд SO₄²⁻."}]},
+{id:"reactiontypes",icon:"⚙️",title:"Типы химических реакций",desc:"Соединение, разложение, замещение, обмен",theory:[["Соединение","Из нескольких веществ образуется одно: A + B → AB."],["Разложение","Из одного вещества образуется несколько: AB → A + B."],["Замещение","Простое вещество замещает элемент в сложном: A + BC → AC + B."],["Обмен","Два сложных вещества обмениваются составными частями: AB + CD → AD + CB."]],questions:[
+{q:["Из нескольких реагентов образовался один продукт. Какой это тип реакции?","Как называется реакция по схеме A + B → AB?","Определи тип процесса, в котором вещества объединяются в одно."],a:["Соединение","Разложение","Обмен"],c:0,e:"Из нескольких веществ образуется одно — реакция соединения."},
+{q:["Одно вещество распалось на несколько. Определи тип реакции.","Как называется процесс AB → A + B?","Выбери тип реакции распада сложного вещества."],a:["Разложение","Замещение","Соединение"],c:0,e:"Один исходный реагент распадается — это разложение."},
+{q:["Цинк вытесняет водород из кислоты. Какой это тип реакции?","Простое вещество замещает элемент в сложном. Назови тип реакции.","Как классифицируют процесс вытеснения металлом водорода из кислоты?"],a:["Замещение","Обмен","Соединение"],c:0,e:"Простое вещество замещает элемент в составе сложного вещества."},
+{q:["Два сложных вещества обмениваются составными частями. Как называется реакция?","Определи тип процесса AB + CD → AD + CB.","Какой тип реакции происходит при обмене ионами между двумя соединениями?"],a:["Обмен","Разложение","Замещение"],c:0,e:"Это реакция обмена."}]},
+{id:"electrolytes",icon:"⚡",title:"Электролиты",desc:"Сильные и слабые электролиты",theory:[["Электролиты","Вещества, растворы или расплавы которых проводят электрический ток благодаря наличию ионов."],["Неэлектролиты","Вещества, растворы которых практически не проводят электрический ток."],["Сильные электролиты","В водном растворе практически полностью распадаются на ионы: растворимые соли, сильные кислоты и щёлочи."],["Слабые электролиты","Диссоциируют частично: например, CH₃COOH и H₂CO₃."],["Диссоциация","Распад электролита на ионы при растворении в воде или плавлении."],["Пример","NaCl → Na⁺ + Cl⁻."]],questions:[
+{q:["Почему водный раствор поваренной соли проводит электрический ток?","Что обеспечивает электропроводность раствора NaCl?","Какие частицы отвечают за проведение тока в растворе соли?"],a:["Подвижные ионы","Только молекулы воды","Атомы натрия"],c:0,e:"В растворе NaCl присутствуют подвижные ионы Na⁺ и Cl⁻."},
+{q:["Какой из веществ является слабым электролитом?","Найди электролит, который диссоциирует частично.","Выбери слабую кислоту среди вариантов."],a:["CH₃COOH","NaCl","NaOH"],c:0,e:"Уксусная кислота диссоциирует частично и является слабым электролитом."},
+{q:["На какие ионы распадается NaCl в водном растворе?","Выбери продукты диссоциации хлорида натрия.","Какие заряженные частицы образуются из NaCl?"],a:["Na⁺ и Cl⁻","Na²⁺ и Cl²⁻","Na⁻ и Cl⁺"],c:0,e:"NaCl → Na⁺ + Cl⁻."},
+{q:["Как называется распад электролита на ионы?","Выбери термин для процесса образования ионов в растворе.","Как называют процесс, благодаря которому растворы электролитов проводят ток?"],a:["Электролитическая диссоциация","Кристаллизация","Испарение"],c:0,e:"Это электролитическая диссоциация."}]},
+{id:"rio",icon:"🔬",title:"Реакции ионного обмена",desc:"Молекулярные и ионные уравнения",theory:[["Суть РИО","Реакции между электролитами в растворах, при которых ионы обмениваются партнёрами."],["Условия протекания","Образование осадка, газа или слабого электролита, например воды."],["Осадок","Нерастворимое вещество обозначают стрелкой вниз: ↓."],["Газ","Выделяющийся газ обозначают стрелкой вверх: ↑."],["Нейтрализация","H⁺ + OH⁻ → H₂O."],["Сокращённое ионное уравнение","Из полного ионного уравнения убирают ионы, которые не изменяются в ходе реакции."]],questions:[
+{q:["Какой признак указывает на протекание реакции ионного обмена до конца?","Что может наблюдаться при РИО, если образуется нерастворимое соединение?","Выбери один из признаков протекания РИО до конца."],a:["Выпадение осадка","Просто перемещение раствора","Изменение формы сосуда"],c:0,e:"Признаки: образование осадка, газа или слабого электролита."},
+{q:["Выбери сокращённое ионное уравнение нейтрализации.","Как записывают взаимодействие H⁺ с OH⁻?","Какое ионное уравнение соответствует образованию воды?"],a:["H⁺ + OH⁻ → H₂O","Na⁺ + Cl⁻ → NaCl","H₂O → H⁺ + OH⁻"],c:0,e:"Ионы водорода и гидроксид-ионы образуют воду."},
+{q:["Каким символом обозначают выпавший осадок?","Какую стрелку ставят после формулы нерастворимого продукта?","Выбери обозначение осадка в уравнении."],a:["↓","↑","→"],c:0,e:"Осадок обозначают стрелкой вниз."},
+{q:["Какие ионы исключают при записи сокращённого ионного уравнения?","Что называют ионами-наблюдателями?","Какие частицы убирают из полного ионного уравнения при сокращении?"],a:["Ионы, не изменяющиеся в реакции","Все ионы водорода","Все коэффициенты"],c:0,e:"Убирают ионы-наблюдатели, которые не изменяются в ходе реакции."}]},
+{id:"halogens",icon:"🧬",title:"Галогены",desc:"Фтор, хлор, бром, йод и соединения",theory:[["Положение","Галогены — элементы 17-й группы периодической системы."],["Представители","Фтор F, хлор Cl, бром Br, йод I."],["Простые вещества","F₂, Cl₂, Br₂, I₂ — двухатомные молекулы."],["Изменение свойств","Сверху вниз активность галогенов в целом уменьшается."],["Хлор","Жёлто-зелёный газ с резким запахом; ядовит."],["Хлороводород","HCl — хлороводород; его водный раствор — соляная кислота."],["Хлориды","Соли соляной кислоты, например NaCl."]],questions:[
+{q:["В какой группе периодической системы находятся галогены?","Укажи номер группы элементов-галогенов.","Найди группу, к которой относятся F, Cl, Br и I."],a:["17-я группа","1-я группа","18-я группа"],c:0,e:"Галогены находятся в 17-й группе."},
+{q:["Как записывают простое вещество хлор?","Выбери формулу молекулы хлора.","Как выглядит формула двухатомной молекулы хлора?"],a:["Cl₂","Cl","HCl"],c:0,e:"Простое вещество хлор состоит из двухатомных молекул Cl₂."},
+{q:["Водный раствор какого вещества называют соляной кислотой?","Какое вещество при растворении в воде образует соляную кислоту?","Укажи формулу хлороводорода, водный раствор которого — соляная кислота."],a:["HCl","Cl₂","NaCl"],c:0,e:"Соляная кислота — водный раствор хлороводорода."},
+{q:["Как называют соли соляной кислоты?","К какому классу солей относится NaCl?","Выбери название солей, содержащих Cl⁻."],a:["Хлориды","Сульфаты","Нитраты"],c:0,e:"Соли соляной кислоты называются хлоридами."},
+{q:["Как меняется активность галогенов сверху вниз по группе?","Выбери верное направление изменения активности F, Cl, Br, I.","Что происходит с окислительной активностью галогенов при движении вниз по группе?"],a:["В целом уменьшается","В целом увеличивается","Не изменяется"],c:0,e:"Окислительная активность галогенов в целом уменьшается сверху вниз."}]}
 ];
-
-let data={xp:0,solved:0,correct:0,best:0};
-
-try{data={...data,...JSON.parse(localStorage.getItem("chemlab3")||"{}")}}catch(e){}
-
-let current=null,questions=[],qi=0,right=0,wrong=0,answered=false,selected=null;
-
-function save(){
-
- localStorage.setItem("chemlab3",JSON.stringify(data));
-
- document.getElementById("xp").textContent=data.xp;
-
- document.getElementById("statXP").textContent=data.xp;
-
- document.getElementById("statSolved").textContent=data.solved;
-
- document.getElementById("statAccuracy").textContent=data.solved?Math.round(data.correct/data.solved*100)+"%":"0%";
-
- document.getElementById("statBest").textContent=data.best+"%";
-
-}
-
-function showSection(id){
-
- ["home","lesson","quizSection","resultSection"].forEach(x=>document.getElementById(x).classList.add("hidden"));
-
- document.getElementById(id).classList.remove("hidden");
-
- window.scrollTo(0,0);
-
-}
-
-function buildTopics(){
-
- document.getElementById("topicGrid").innerHTML=lessons.map(l=>`
-
- <div class="topic" onclick="openLesson('${l.id}')">
-
- <div class="ico">${l.icon}</div><h4>${l.title}</h4>
-
- <p>${l.desc}</p><span class="tag">ОТКРЫТЬ РАЗДЕЛ →</span></div>`).join("");
-
- document.getElementById("formulaBook").innerHTML=lessons[0].theory.map(x=>`
-
- <div class="formula"><b>${x[0]}</b><br>${x[1]}</div>`).join("");
-
-}
-
-function openLesson(id){
-
- current=lessons.find(x=>x.id===id);
-
- document.getElementById("lessonTitle").textContent=current.title;
-
- document.getElementById("lessonContent").innerHTML=
-
- current.theory.map(x=>`<div class="formula"><b>${x[0]}</b><br>${x[1]}</div>`).join("");
-
- showSection("lesson");
-
-}
-
-function startTopicQuiz(){
-
- questions=[...current.questions];
-
- beginQuiz(current.title);
-
-}
-
-function startExam(){
-
- questions=lessons.flatMap(l=>l.questions.map(q=>({...q,topic:l.title})));
-
- questions.sort(()=>Math.random()-.5);
-
- questions=questions.slice(0,20);
-
- beginQuiz("Итоговый экзамен");
-
-}
-
-function beginQuiz(title){
-
- qi=0;right=0;wrong=0;selected=null;
-
- document.getElementById("quizTitle").textContent=title;
-
- showSection("quizSection");
-
- render();
-
-}
-
+let progress={xp:0,solved:0,correct:0,best:0,topicStats:{}};
+try{progress={...progress,...JSON.parse(localStorage.getItem("chemlab32")||"{}")}}catch(e){}
+let current=null,queue=[],index=0,right=0,wrong=0,locked=false,chosen=null;
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem("chemlab32",JSON.stringify(progress));updateStats()}
+function updateStats(){$("xp").textContent=progress.xp;$("statXP").textContent=progress.xp;$("statSolved").textContent=progress.solved;$("statAccuracy").textContent=progress.solved?Math.round(progress.correct/progress.solved*100)+"%":"0%";$("statBest").textContent=progress.best+"%"}
+function show(id){["home","lesson","quizSection","resultSection"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function render(){
-
- if(qi>=questions.length){finish();return}
-
- answered=false;selected=null;
-
- const q=questions[qi];
-
- document.getElementById("counter").textContent=(qi+1)+" / "+questions.length;
-
- document.getElementById("bar").style.width=(qi/questions.length*100)+"%";
-
- document.getElementById("quizTopic").textContent=q.topic||current.title;
-
- document.getElementById("question").textContent=q.q;
-
- document.getElementById("feedback").innerHTML="";
-
- document.getElementById("check").classList.remove("hidden");
-
- document.getElementById("next").classList.add("hidden");
-
- const area=document.getElementById("answerArea");
-
- area.innerHTML="";
-
- if(q.input){
-
-  const inp=document.createElement("input");
-
-  inp.className="field";inp.id="typed";inp.placeholder="Введи ответ или формулу";
-
-  area.appendChild(inp);
-
- }else{
-
-  const list=document.createElement("div");list.className="answers";
-
-  q.a.forEach((v,i)=>{
-
-   const b=document.createElement("button");b.className="answer";
-
-   b.textContent=String.fromCharCode(65+i)+". "+v;
-
-   b.onclick=()=>{if(!answered){selected=i;document.querySelectorAll(".answer").forEach((el,j)=>el.style.borderColor=j===i?"var(--purple)":"")}};
-
-   list.appendChild(b);
-
-  });
-
-  area.appendChild(list);
-
- }
-
+ $("topicGrid").innerHTML=lessons.map(l=>`<div class="topic" onclick="openLesson('${l.id}')"><div class="ico">${l.icon}</div><h4>${l.title}</h4><p>${l.desc}</p><span class="tag">ОТКРЫТЬ РАЗДЕЛ →</span></div>`).join("");
+ $("formulaBook").innerHTML=lessons[0].theory.map(x=>`<div class="formula"><b>${x[0]}</b><br>${x[1]}</div>`).join("");
+ $("topicProgress").innerHTML=lessons.map(l=>{let s=progress.topicStats[l.id]||{right:0,total:0},p=s.total?Math.round(s.right/s.total*100):0;return `<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;font-size:12px;gap:8px"><b>${l.title}</b><span class="muted">${s.total?p+"%":"Не начато"}</span></div><div class="progress" style="height:6px;margin:7px 0"><div style="width:${p}%"></div></div></div>`}).join("");
+ updateStats()
 }
-
-function norm(s){
-
- return String(s).toLowerCase().replace(/\s/g,"").replace(/[·×]/g,"*").replace(/→/g,"=").replace(/,/g,".");
-
+function openLesson(id){current=lessons.find(x=>x.id===id);if(!current)return;$("lessonTitle").textContent=current.title;$("lessonContent").innerHTML=current.theory.map(x=>`<div class="formula"><b>${x[0]}</b><br>${x[1]}</div>`).join("");show("lesson")}
+function makeQuestion(q,lesson){let text=Array.isArray(q.q)?q.q[Math.floor(Math.random()*q.q.length)]:q.q;return {...q,prompt:text,lessonId:lesson.id,topic:lesson.title}}
+function startTopicQuiz(){if(!current)return;queue=shuffle(current.questions.map(q=>makeQuestion(q,current)));begin(current.title)}
+function startExam(){let pool=lessons.flatMap(l=>l.questions.map(q=>makeQuestion(q,l)));queue=shuffle(pool).slice(0,20);begin("Итоговый экзамен")}
+function begin(title){index=0;right=0;wrong=0;$("quizTitle").textContent=title;show("quizSection");renderQuestion()}
+function renderQuestion(){
+ if(index>=queue.length){finish();return}
+ locked=false;chosen=null;let q=queue[index];$("counter").textContent=(index+1)+" / "+queue.length;$("bar").style.width=(index/queue.length*100)+"%";$("quizTopic").textContent=q.topic;$("question").textContent=q.prompt;$("feedback").innerHTML="";$("feedback").className="";$("check").classList.remove("hidden");$("next").classList.add("hidden");$("answerArea").innerHTML="";
+ if(q.input){let inp=document.createElement("input");inp.id="typed";inp.className="field";inp.placeholder="Введи ответ или формулу";inp.autocomplete="off";inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!locked)checkAnswer()});$("answerArea").appendChild(inp);setTimeout(()=>inp.focus(),40)}
+ else{let list=document.createElement("div");list.className="answers";let opts=shuffle(q.a.map((v,i)=>({text:v,correct:i===q.c})));opts.forEach((o,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+o.text;b.dataset.correct=o.correct?"1":"0";b.onclick=()=>{if(locked)return;chosen=b;document.querySelectorAll(".answer").forEach(x=>x.style.outline="");b.style.outline="2px solid var(--violet)"};list.appendChild(b)});$("answerArea").appendChild(list)}
 }
-
-function check(){
-
- if(answered)return;
-
- const q=questions[qi];
-
- let ok=false;
-
- if(q.input){
-
-  const v=document.getElementById("typed").value.trim();
-
-  if(!v){document.getElementById("typed").focus();return}
-
-  ok=(q.answers||[]).some(a=>norm(a)===norm(v));
-
-  document.getElementById("typed").disabled=true;
-
- }else{
-
-  if(selected===null){alert("Выбери ответ.");return}
-
-  ok=selected===q.c;
-
-  document.querySelectorAll(".answer").forEach((b,i)=>{
-
-   b.disabled=true;
-
-   if(i===q.c)b.classList.add("correct");
-
-   else if(i===selected&&!ok)b.classList.add("wrong");
-
-  });
-
- }
-
- answered=true;
-
- data.solved++;
-
- if(ok){right++;data.correct++;data.xp+=10}
-
- else wrong++;
-
- save();
-
- const f=document.getElementById("feedback");
-
- f.className="feedback "+(ok?"good":"bad");
-
- f.textContent=(ok?"✓ Верно! ":"✕ Неверно. ")+q.e;
-
- document.getElementById("check").classList.add("hidden");
-
- document.getElementById("next").classList.remove("hidden");
-
+function normalize(s){return String(s).toLowerCase().trim().replace(/ё/g,"е").replace(/\s+/g,"").replace(/[·×]/g,"*").replace(/,/g,".")}
+function checkAnswer(){
+ if(locked)return;let q=queue[index],ok=false;
+ if(q.input){let v=$("typed").value.trim();if(!v){$("typed").focus();return}ok=q.answers.some(a=>normalize(a)===normalize(v));$("typed").disabled=true}
+ else{if(!chosen){$("feedback").className="feedback bad";$("feedback").textContent="Сначала выбери вариант ответа.";return}ok=chosen.dataset.correct==="1";document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.dataset.correct==="1")b.classList.add("correct");else if(b===chosen&&!ok)b.classList.add("wrong")})}
+ locked=true;progress.solved++;let s=progress.topicStats[q.lessonId]||(progress.topicStats[q.lessonId]={right:0,total:0});s.total++;
+ if(ok){right++;progress.correct++;progress.xp+=10;s.right++}else wrong++;
+ persist();$("feedback").className="feedback "+(ok?"good":"bad");$("feedback").textContent=(ok?"✓ Верно! ":"✕ Ответ неверный. ")+q.e;$("check").classList.add("hidden");$("next").classList.remove("hidden")
 }
-
-function next(){qi++;render()}
-
-function finish(){
-
- const total=right+wrong,score=total?Math.round(right/total*100):0;
-
- data.best=Math.max(data.best,score);save();
-
- document.getElementById("resultScore").textContent=score+"%";
-
- document.getElementById("right").textContent=right;
-
- document.getElementById("wrong").textContent=wrong;
-
- document.getElementById("resultTitle").textContent=score>=85?"Отличная работа! 🏆":score>=60?"Хороший результат! ⚗":"Нужно ещё потренироваться";
-
- document.getElementById("resultText").textContent=`Правильных ответов: ${right} из ${total}. Получено ${right*10} XP.`;
-
- showSection("resultSection");
-
-}
-
-function exitQuiz(){showSection("topics")}
-
-buildTopics();save();
-
-</script>
-
-</body>
-
-</html>
+function nextQuestion(){index++;renderQuestion()}
+function finish(){let total=right+wrong,score=total?Math.round(right/total*100):0;progress.best=Math.max(progress.best,score);persist();$("resultScore").textContent=score+"%";$("right").textContent=right;$("wrong").textContent=wrong;$("resultTitle").textContent=score>=85?"Отличная работа! 🏆":score>=60?"Хороший результат! ⚗":"Есть темы, которые стоит повторить";$("resultText").textContent=`Правильных ответов: ${right} из ${total}. Получено ${right*10} XP.`;show("resultSection")}
+render();
+</script></body></html>
